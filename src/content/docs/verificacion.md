@@ -32,64 +32,63 @@ El paso 5 es el que distingue esta verificación de la de un documento firmado c
 ```
 Verificador                          Titular (wallet)
      │                                      │
-     │  1. POST /verifier/challenge         │
-     │     ← nonce de sesión                │
+     │  1. POST /auth-session/init          │
+     │     ← sesión + QR de un solo uso     │
      │                                      │
-     │  2. muestra el nonce en un QR  ────► │  escanea
+     │  2. muestra el QR  ────────────────► │  escanea
+     │                                      │  elige qué revelar y firma
      │                                      │
-     │                                      │  selecciona qué revelar
+     │                ◄──── presentación ── │  (va directo al verificador Veris)
      │                                      │
-     │  3. POST /verifier/verify-credential │
-     │     ◄──── presentación + nonce ───── │
-     │                                      │
-     │  4. resultado en < 2 s               │
+     │  3. GET /auth-session/{id}/status    │
+     │     ← resultado en < 2 s             │
 ```
+
+La wallet no muestra un QR con la credencial: cualquiera podría fotografiarlo y presentarlo por su titular.
 
 ---
 
 ## Endpoints
 
-### `POST /verifier/challenge`
+### `POST /auth-session/init`
 
-Genera el nonce de sesión que ata la presentación a este momento. Sin él, una presentación capturada podría reutilizarse.
+Abre una sesión de verificación y genera el desafío de un solo uso que ata la presentación a este momento.
+
+**Autenticación:** `X-Verifier-Api-Key: <tu-clave>`
+
+**Cuerpo**
+
+```json
+{ "credentialType": "income-certificate" }
+```
+
+Con `"*"` se acepta cualquier tipo de credencial y el titular elige cuál presentar.
 
 **Respuesta**
 
 ```json
 {
-  "nonce": "a7f3...",
-  "expiresIn": 300
+  "sessionId": "550e8400-…",
+  "pollToken": "f81d4fae-…",
+  "expiresIn": 300,
+  "qrPayload": { "verifierUrl": "https://verifier.veris.cl", "nonce": "a7f3…" }
 }
 ```
 
-El endpoint está limitado por tasa.
+El QR contiene `{verifierUrl}/verifier/verify-session?session={sessionId}&nonce={nonce}&ct={credentialType}&veris-auth=1`. El `pollToken` no va en el QR: solo quien abrió la sesión puede leer su resultado.
 
 ---
 
-### `POST /verifier/verify-credential`
+### `GET /auth-session/{sessionId}/status`
 
-La verificación completa.
-
-**Autenticación:** `X-API-Key: <tu-clave>`
-
-**Cuerpo**
-
-```json
-{
-  "jwt": "eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9...",
-  "disclosures": [
-    { "field": "employer", "value": "Empresa Ejemplo S.A.", "salt": "JFu-q3C6..." },
-    { "field": "income",   "value": "1450000",              "salt": "-pPTyIAH..." }
-  ],
-  "nonce": "a7f3..."
-}
-```
+**Autenticación:** `X-Session-Token: <pollToken>`
 
 **Respuesta — aprobada**
 
 ```json
 {
-  "isValid": true,
+  "status": "authenticated",
+  "credentialType": "income-certificate",
   "issuer": "did:web:emisor.institucion.cl",
   "claims": {
     "employer": "Empresa Ejemplo S.A.",
@@ -103,23 +102,12 @@ La verificación completa.
 
 ```json
 {
-  "isValid": false,
-  "failedStep": "disclosures",
-  "error": "El valor de \"income\" no coincide con el compromiso firmado por el emisor"
+  "status": "failed",
+  "message": "El campo \"income\" no coincide con lo que firmó la institución emisora"
 }
 ```
 
-El campo `failedStep` indica en cuál de los seis pasos se detuvo, para que tu sistema pueda registrar el motivo y no solo el rechazo.
-
----
-
-### `POST /verifier/scan-qr`
-
-Igual que el anterior, pero recibe el contenido crudo del QR y detecta el formato por su cuenta. Útil cuando el escáner entrega el texto sin procesar.
-
-```json
-{ "qrData": "<contenido del QR>" }
-```
+Mientras el titular no responda, `status` es `pending`; si el QR vence sin respuesta, `expired`.
 
 ---
 

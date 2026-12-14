@@ -17,8 +17,8 @@ body{background:var(--ground);color:var(--ink);font-family:'DM Sans',system-ui,s
 .dk-top{padding:2.25rem 0 1.5rem;border-bottom:1px solid var(--rule);margin-bottom:2.5rem}
 .dk-back{display:inline-flex;align-items:center;gap:.4rem;font-size:.84rem;font-weight:600;color:var(--blue);text-decoration:none}
 .dk-back:hover{text-decoration:underline}
-.dk-eyebrow{font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--magenta);margin-bottom:.7rem}
-.dk-h1{font-family:'DM Serif Display',Georgia,serif;font-size:clamp(2rem,4.5vw,2.9rem);line-height:1.08;color:var(--navy);text-wrap:balance}
+.dk-eyebrow{font-family:var(--font-mono),ui-monospace,monospace;font-size:.7rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--magenta);margin-bottom:.7rem}
+.dk-h1{font-family:var(--font-display),'DM Sans',sans-serif;font-size:clamp(2rem,4.5vw,2.9rem);line-height:1.08;color:var(--navy);text-wrap:balance;font-weight:500}
 .dk-lede{font-size:1.05rem;line-height:1.65;color:var(--ink-2);max-width:62ch;margin-top:.9rem}
 
 /* ── índice ── */
@@ -26,7 +26,7 @@ body{background:var(--ground);color:var(--ink);font-family:'DM Sans',system-ui,s
 .dk-card{display:block;background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:1.6rem;text-decoration:none;transition:border-color .2s,box-shadow .2s,transform .2s}
 .dk-card:hover{border-color:var(--blue);box-shadow:0 12px 36px -22px rgba(30,53,100,.45);transform:translateY(-2px)}
 .dk-card-kind{font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-bottom:.7rem}
-.dk-card h2{font-family:'DM Sans',sans-serif;font-size:1.22rem;font-weight:700;color:var(--navy);margin-bottom:.55rem;line-height:1.25}
+.dk-card h2{font-family:var(--font-display),'DM Sans',sans-serif;font-size:1.22rem;font-weight:700;color:var(--navy);margin-bottom:.55rem;line-height:1.25}
 .dk-card p{font-size:.92rem;line-height:1.6;color:var(--ink-2)}
 .dk-card-go{display:inline-block;margin-top:1rem;font-size:.84rem;font-weight:700;color:var(--blue)}
 
@@ -48,7 +48,7 @@ body{background:var(--ground);color:var(--ink);font-family:'DM Sans',system-ui,s
 /* ── prosa ── */
 .dk-prose{min-width:0;font-size:1rem;line-height:1.72;color:var(--ink)}
 .dk-prose > *:first-child{margin-top:0}
-.dk-prose h1{font-family:'DM Serif Display',Georgia,serif;font-size:clamp(1.9rem,4vw,2.6rem);line-height:1.1;color:var(--navy);margin:0 0 1.2rem;text-wrap:balance}
+.dk-prose h1{font-family:var(--font-display),'DM Sans',sans-serif;font-size:clamp(1.9rem,4vw,2.6rem);line-height:1.1;color:var(--navy);margin:0 0 1.2rem;text-wrap:balance;font-weight:500}
 .dk-prose h2{font-size:1.5rem;font-weight:700;color:var(--navy);margin:3rem 0 1rem;padding-bottom:.5rem;border-bottom:1px solid var(--rule);scroll-margin-top:1.5rem}
 .dk-prose h3{font-size:1.12rem;font-weight:700;color:var(--navy);margin:2rem 0 .7rem;scroll-margin-top:1.5rem}
 .dk-prose h4{font-size:.98rem;font-weight:700;color:var(--ink);margin:1.5rem 0 .5rem}

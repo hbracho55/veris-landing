@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import DemoTrigger from "./_components/DemoTrigger";
 import LiveVerify from "./_components/LiveVerify";
 import ScrollReveal from "./_components/ScrollReveal";
@@ -13,9 +12,6 @@ export const metadata: Metadata = {
   title: "Veris · Verificación de documentos con credenciales verificables",
 };
 
-// Encabezados (h1–h3) en Space Grotesk y etiquetas en JetBrains Mono; el cuerpo sigue en DM Sans.
-const display = Space_Grotesk({ subsets: ["latin"], variable: "--font-display" });
-const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono" });
 
 /** Retraso de la animación de entrada, para escalonar los elementos de una fila. */
 const d = (i: number) => ({ "--d": `${i * 0.09}s` }) as React.CSSProperties;
@@ -32,7 +28,7 @@ const industries = [
 
 export default function Home() {
   return (
-    <main className={`${s.home} ${display.variable} ${mono.variable}`}>
+    <main className={s.home}>
       <section className={s.hero} id="inicio">
         <div className={s.heroGrid} aria-hidden="true" />
         <div className={s.heroInner}>
@@ -64,8 +60,8 @@ export default function Home() {
 
       <section className={`${s.section} ${s.problem}`} id="problema">
         <div className={s.sectionIntro} data-reveal="">
-          <div><span className={s.tag}>EL PROBLEMA</span><h2>Cada día tomas decisiones críticas<br /><em>sobre documentos que cualquiera puede modificar.</em></h2></div>
-          <p>Ya sea que emitas o verifiques documentos, el modelo actual tiene el mismo problema: nadie puede saber con certeza si lo que recibe es real.</p>
+          <div><span className={s.tag}>EL PROBLEMA</span><h2>Tomas decisiones críticas con documentos revisados a&nbsp;mano{" "}<br /><em>que podrían estar alterados.</em></h2></div>
+          <p>Ya sea que emitas o verifiques documentos, el modelo actual obliga a lo mismo: revisar a mano, llamar, entrar al portal de cada emisor. Y aun con todo ese trabajo, un PDF alterado puede pasar.</p>
         </div>
         <div className={s.pains}>
           <div className={s.pain} data-reveal="" style={d(0)}><Image src="/images/problema-emites.webp" alt="Si emites: tu validador le traspasa el problema a quien verifica, porque cada documento se revisa a mano, sin automatización. Y tus documentos se falsifican sin que lo sepas: tu reputación sufre antes de que te enteres." width={1920} height={1200} sizes="(max-width: 760px) 100vw, 590px" /></div>

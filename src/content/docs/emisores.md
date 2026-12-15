@@ -47,7 +47,7 @@ Wallet ──► POST /api/issue ──► Adapter ──► API interna del emi
 {
   "userId":             "12345678-9",
   "userDid":            "did:veris:user-<identificador>",
-  "institutionCode":    "bci",
+  "institutionCode":    "inter",
   "industryName":       "financial",
   "credentialTypeCode": "income-certificate",
   "additionalParams": {

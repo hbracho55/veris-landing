@@ -18,7 +18,7 @@ const PASOS = [
 const TAMBIEN = [
   ["Login sin contraseña", "Tus usuarios entran a tu portal con la app de Veris. Cada portal recibe un identificador distinto, que no sirve para cruzar personas entre sitios.", "/docs/verificacion#login-sin-contrasena", "Ver cómo se integra"],
   ["Un QR que no se puede reutilizar", "Cada verificación usa un código de un solo uso, y la app firma que quien presenta la credencial es su titular.", "/docs/verificacion", "Ver los pasos"],
-  ["Borrar la cuenta desde la app", "La persona puede eliminar su cuenta cuando quiera. Sus credenciales quedan revocadas y sus permisos, retirados.", "/users#privacidad", "Ver la privacidad"],
+  ["Borrar la cuenta desde la app", "La persona puede eliminar su cuenta cuando quiera. Sus credenciales quedan revocadas y sus permisos, retirados.", "/eliminar-cuenta", "Ver cómo se borra"],
 ];
 
 /**

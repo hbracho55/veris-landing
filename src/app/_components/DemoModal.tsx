@@ -235,7 +235,8 @@ export default function DemoModalProvider({ children }: { children: ReactNode })
                   </div>
 
                   <div className="demo-disclaimer">
-                    Sus datos están protegidos bajo nuestra política de Privacidad.
+                    Usamos estos datos solo para contactarle. Vea la{" "}
+                    <a href="/privacidad" target="_blank" rel="noopener">política de privacidad</a>.
                   </div>
 
                   <button

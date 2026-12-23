@@ -14,6 +14,8 @@ const ROUTE_LABELS: Record<string, string> = {
   insurance:  "Aseguradoras",
   employer:   "Empleadores",
   government: "Gobierno",
+  privacidad: "Política de privacidad",
+  "eliminar-cuenta": "Eliminar mi cuenta",
 };
 
 /* Segmentos que pertenecen a una categoría padre */

@@ -56,6 +56,8 @@ body{background:var(--ground);color:var(--ink);font-family:'DM Sans',system-ui,s
 .dk-prose strong{font-weight:700;color:var(--navy)}
 .dk-prose a{color:var(--blue);text-decoration:underline;text-underline-offset:2px}
 .dk-prose ul,.dk-prose ol{margin:0 0 1.2rem;padding-left:1.4rem;max-width:72ch}
+.dk-prose ul{list-style:disc}
+.dk-prose ol{list-style:decimal}
 .dk-prose li{margin-bottom:.45rem}
 .dk-prose hr{border:none;border-top:1px solid var(--rule);margin:2.5rem 0}
 .dk-prose blockquote{margin:0 0 1.2rem;padding:.2rem 0 .2rem 1.1rem;border-left:3px solid var(--blue-mid);color:var(--ink-2)}

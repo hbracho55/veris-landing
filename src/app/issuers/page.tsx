@@ -279,7 +279,7 @@ export default function IssuersPage() {
               <div className="flow-step">
                 <div className="step-icon s3">📱</div>
                 <div className="step-content">
-                  <div className="step-title">El trabajador la guarda en su billetera digital</div>
+                  <div className="step-title">El trabajador la guarda en la app de Veris</div>
                   <div className="step-desc">Control total sobre sus propios datos</div>
                 </div>
               </div>
@@ -436,15 +436,15 @@ export default function IssuersPage() {
               <div className="how-num hn2">2</div>
               <h3>Veris firma criptográficamente y entrega</h3>
               <p>
-                El documento se convierte en una credencial con firma W3C Verifiable Credentials y lo envía a la
-                billetera digital del usuario.
+                El documento se convierte en una credencial con firma W3C Verifiable Credentials y se envía a la app de Veris
+                en el teléfono del usuario.
               </p>
             </div>
             <div className="how-step fade-in" style={{ transitionDelay: ".3s" }}>
               <div className="how-num hn3">3</div>
               <h3>El usuario comparte</h3>
               <p>
-                La persona tiene su credencial en su billetera digital. Posee control total sobre
+                La persona tiene su credencial en la app de Veris. Posee control total sobre
                 cuales datos quiere compartir y a quién se los muestra. Consentimiento explícito en cada uso.
               </p>
             </div>
@@ -538,7 +538,7 @@ export default function IssuersPage() {
               <h3>Nuevo: responde sin emitir una credencial</h3>
               <p>
                 ¿Tienes los datos, pero no quieres emitirle una credencial a cada persona? Otra institución te
-                pide el dato, la persona aprueba en su wallet qué campos compartir y tu sistema responde solo
+                pide el dato, la persona aprueba en la app de Veris qué campos compartir y tu sistema responde solo
                 eso. Tu conector comprueba la firma de la persona antes de entregar, y el dato sale cifrado
                 para quien lo pidió: Veris no puede leerlo.
               </p>
@@ -796,7 +796,7 @@ export default function IssuersPage() {
               </div>
               <div className="code-line">
                 <span className="code-comment">
-                  {"// para entregar a la billetera del trabajador"}
+                  {"// para entregar a la app del trabajador"}
                 </span>
               </div>
             </div>

@@ -12,12 +12,12 @@ La propiedad que importa: **nada sale sin la firma de la persona, y Veris no pue
 
 | | Credencial | Datos con permiso |
 |---|---|---|
-| **Quién presenta el dato** | La persona, desde su wallet | La institución que lo tiene |
+| **Quién presenta el dato** | La persona, desde la app de Veris | La institución que lo tiene |
 | **Qué se necesita antes** | Que alguien haya emitido la credencial | Que la institución tenga el dato |
 | **De cuándo es el dato** | Del día en que se emitió | Del momento de la consulta |
 | **Cuántas veces se usa** | En cada presentación | Las que hagan falta mientras el permiso esté vigente |
 
-En los dos casos la persona necesita la wallet: ahí recibe la solicitud, la aprueba y la puede retirar.
+En los dos casos la persona necesita la app de Veris (la *wallet*): ahí recibe la solicitud, la aprueba y la puede retirar.
 
 ---
 
@@ -145,6 +145,6 @@ Los datos de salud usan un canal aparte, con el estándar HL7 FHIR. El cifrado d
 
 ## Qué ve la persona
 
-En su wallet, la persona ve qué instituciones tienen permiso, sobre qué datos, para qué y hasta cuándo. También ve cada consulta, con su fecha y los campos consultados.
+En la app de Veris, la persona ve qué instituciones tienen permiso, sobre qué datos, para qué y hasta cuándo. También ve cada consulta, con su fecha y los campos consultados.
 
 Puede retirar un permiso cuando quiera. Desde ese momento, la institución deja de recibir datos. **Lo que ya recibió se queda en sus sistemas**, y su tratamiento es responsabilidad de esa institución.

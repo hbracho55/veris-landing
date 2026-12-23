@@ -268,9 +268,9 @@ const FAQS = [
   { q: "¿Mis documentos de salud son realmente privados?", a: "Tus credenciales de salud se guardan en tu teléfono, no en los servidores de Veris, y tú decides a quién se las muestras. La clínica que las emitió conserva su propia ficha, como siempre. Si autorizas a una institución de salud a pedirle datos a otra, esos datos pasan por Veris para llegar a destino, y solo los que aprobaste." },
   { q: "¿Qué pasa si la institución que necesito no usa Veris todavía?", a: "Por ahora tendrás que hacer ese trámite como siempre. Veris está en etapa de pilotos y solo funciona con las instituciones que se integran. Si quieres que una se sume, cuéntanos cuál." },
   { q: "¿Pueden falsificar mis credenciales?", a: "Pueden intentarlo, pero se nota. Cada credencial lleva una firma criptográfica vinculada a quien la emitió. Cualquier modificación invalida esa firma automáticamente. El verificador lo detecta en el instante. Por eso una credencial alterada no pasa la verificación." },
-  { q: "¿Qué pasa si pierdo el teléfono?", a: "Nadie puede usar tu Veris Wallet sin tu autenticación biométrica. Para recuperar tu cuenta en otro teléfono necesitas tu frase de recuperación de 12 palabras: anótala en papel y guárdala en un lugar seguro, porque Veris no tiene una copia." },
+  { q: "¿Qué pasa si pierdo el teléfono?", a: "Nadie puede usar tu app de Veris sin tu autenticación biométrica. Para recuperar tu cuenta en otro teléfono necesitas tu frase de recuperación de 12 palabras: anótala en papel y guárdala en un lugar seguro, porque Veris no tiene una copia." },
   { q: "¿Puedo compartir solo una parte de mi información?", a: "Sí, y eso es exactamente el punto. Tú eliges qué compartir, con quién y para qué, campo por campo. Puedes mostrar tu empleador y no tu cargo, por ejemplo." },
-  { q: "¿Una institución puede pedirle mis datos a otra?", a: "Solo si tú lo apruebas. Te llega una solicitud a la wallet con quién pide, a quién, qué datos, para qué y por cuántos días. Eliges qué campos compartes y tu aprobación queda firmada. Después ves cada consulta y puedes retirar el permiso cuando quieras." },
+  { q: "¿Una institución puede pedirle mis datos a otra?", a: "Solo si tú lo apruebas. Te llega una solicitud a la app con quién pide, a quién, qué datos, para qué y por cuántos días. Eliges qué campos compartes y tu aprobación queda firmada. Después ves cada consulta y puedes retirar el permiso cuando quieras." },
   { q: "¿Puedo borrar mi cuenta?", a: "Sí, desde la configuración de la app. Se borran tus datos de la cuenta, tus credenciales quedan revocadas y tus permisos, retirados. No se puede deshacer. Las instituciones conservan los datos que ya recibieron, y Veris guarda un registro de actividad sin tu nombre ni tu RUT." },
 ];
 
@@ -482,7 +482,7 @@ export default function UsersPage() {
               </p>
               <div className="steps-list">
                 <div className="step r r1"><div className="step__num sn-1">1</div><div><h4>Descargas la app, gratis</h4><p>Muy pronto para iPhone y Android. Sin tarjeta, sin suscripción.</p></div></div>
-                <div className="step r r2"><div className="step__num sn-2">2</div><div><h4>Tus credenciales llegan automáticamente</h4><p>Cuando tu empleador, universidad, médico o institución emite algo en Veris, aparece en tu Wallet al instante.</p></div></div>
+                <div className="step r r2"><div className="step__num sn-2">2</div><div><h4>Tus credenciales llegan automáticamente</h4><p>Cuando tu empleador, universidad, médico o institución emite algo en Veris, aparece en tu app al instante.</p></div></div>
                 <div className="step r r3"><div className="step__num sn-3">3</div><div><h4>Compartes solo lo que necesitas</h4><p>La farmacia no ve tu sueldo. El banco no ve tu historial médico. Eliges campo por campo qué compartir y con quién.</p></div></div>
                 <div className="step r r4"><div className="step__num sn-4">4</div><div><h4>La institución verifica en segundos</h4><p>Sin llamadas. Sin esperas. La contraparte obtiene confirmación criptográfica de que el dato es real y actual.</p></div></div>
               </div>

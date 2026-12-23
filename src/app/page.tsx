@@ -43,6 +43,7 @@ export default function Home() {
             </div>
             <div className={s.heroNotes}><span>✓ Sin revisión manual</span><span>✓ Verificable desde el origen</span><span>✓ Sin compartir datos de más</span></div>
             <Link className={s.heroIssuer} href="/issuers">¿Emites certificados o constancias? Fírmalos como credenciales verificables <span aria-hidden="true">→</span></Link>
+            <a className={`${s.heroIssuer} ${s.heroPermission}`} href="#datos-con-permiso">Nuevo: pide un dato a otra institución, con permiso de la persona <span aria-hidden="true">→</span></a>
           </div>
         </div>
         <div className={s.heroMedia}>
@@ -123,7 +124,7 @@ export default function Home() {
       <section className={`${s.section} ${s.ecosystem}`} id="ecosistema"><div data-reveal=""><span className={s.tag}>UN ECOSISTEMA. CONFIANZA COMPARTIDA.</span><h2>Cada parte conecta.<br /><em>Todos avanzan.</em></h2></div><div className={s.roles}>{[
         ["▥", "Para organizaciones", "Emite", "Dale a cada credencial el respaldo de tu institución.", "/issuers", "Conocer emisión", "/images/ecosistema-emite-v2.webp"],
         ["◈", "Para quienes deciden", "Verifica", "Comprueba la información que necesitas para dar el siguiente paso.", "/verifiers", "Conocer verificación", "/images/ecosistema-verifica.webp"],
-        ["◎", "Para las personas", "Comparte", "Tu información contigo. Compártela cuando tú lo decidas.", "/users", "Conocer la wallet", "/images/ecosistema-comparte.webp"],
+        ["◎", "Para las personas", "Comparte", "Tu información contigo. Compártela cuando tú lo decidas.", "/users", "Conocer la app", "/images/ecosistema-comparte.webp"],
       ].map(([icon, label, title, desc, href, cta, img], i) => img
         ? <Link className={`${s.role} ${s.roleImage}`} href={href} key={href} data-reveal="" style={d(i)}><Image src={img} alt={`${label}: ${title}. ${desc}`} width={1920} height={1080} sizes="(max-width: 760px) 100vw, 400px" /><span className={s.roleCta}>{cta} →</span></Link>
         : <Link className={s.role} href={href} key={href}><span className={s.roleIcon} aria-hidden="true">{icon}</span><span className={s.roleLabel}>{label}</span><h3>{title}<span aria-hidden="true">↗</span></h3><p>{desc}</p><span className={s.roleCta}>{cta} →</span></Link>)}</div></section>

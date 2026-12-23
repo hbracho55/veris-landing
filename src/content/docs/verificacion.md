@@ -44,7 +44,7 @@ Verificador                          Titular (wallet)
      │     ← resultado en < 2 s             │
 ```
 
-La wallet no muestra un QR con la credencial: cualquiera podría fotografiarlo y presentarlo por su titular. Además, al presentarla firma con la clave del titular una prueba atada a esa sesión, así que una copia de la credencial no basta para usarla.
+La app de Veris (la *wallet* del titular) no muestra un QR con la credencial: cualquiera podría fotografiarlo y presentarlo por su titular. Además, al presentarla firma con la clave del titular una prueba atada a esa sesión, así que una copia de la credencial no basta para usarla.
 
 ---
 

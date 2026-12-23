@@ -332,7 +332,7 @@ export default function FinancialPage() {
                 <div className="prob-data">
                   <div className="pd-item">
                     <div className="pd-num b">Sin claves</div>
-                    <div className="pd-label">que robar o reutilizar: el cliente entra con su wallet</div>
+                    <div className="pd-label">que robar o reutilizar: el cliente entra con la app de Veris</div>
                   </div>
                   <div className="pd-item">
                     <div className="pd-num">Horas o días</div>
@@ -371,7 +371,7 @@ export default function FinancialPage() {
           <figure className="sol-flow reveal">
             <ol className="sol-steps" aria-label="Flujo en cinco pasos">
               <li><Image src="/images/financial-paso-1.png" alt="Paso 1, Ingresa al portal: inicia sesión o abre una cuenta." width={462} height={1110} sizes="(max-width: 600px) 64vw, (max-width: 900px) 34vw, 232px" /></li>
-              <li><Image src="/images/financial-paso-2.webp" alt="Paso 2, Escanea el QR: usa tu Veris Wallet." width={462} height={1110} sizes="(max-width: 600px) 64vw, (max-width: 900px) 34vw, 232px" /></li>
+              <li><Image src="/images/financial-paso-2-v2.webp" alt="Paso 2, Escanea el QR: usa la app de Veris." width={462} height={1110} sizes="(max-width: 600px) 64vw, (max-width: 900px) 34vw, 232px" /></li>
               <li><Image src="/images/financial-paso-3.webp" alt="Paso 3, Autoriza lo necesario: tú decides qué datos compartir." width={462} height={1110} sizes="(max-width: 600px) 64vw, (max-width: 900px) 34vw, 232px" /></li>
               <li><Image src="/images/financial-paso-4.webp" alt="Paso 4, Perfil verificado: el emisor confirma identidad, ingresos y empleo." width={462} height={1110} sizes="(max-width: 600px) 64vw, (max-width: 900px) 34vw, 232px" /></li>
               <li><Image src="/images/financial-paso-5.webp" alt="Paso 5, Entrega al instante: si calificas según el criterio del banco." width={462} height={1110} sizes="(max-width: 600px) 64vw, (max-width: 900px) 34vw, 232px" /></li>

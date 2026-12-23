@@ -506,7 +506,7 @@ export default function VerifiersPage() {
               <div className="step-num sn1">1</div>
               <h3>Solicitante comparte</h3>
               <p>
-                El usuario presenta su credencial verificable desde su Veris Wallet, con
+                El usuario presenta su credencial verificable desde la app de Veris, con
                 consentimiento explícito para esta operación específica.
               </p>
             </div>
@@ -708,7 +708,7 @@ export default function VerifiersPage() {
               <h3 className="benefit-title">Nuevo: pide el dato directo a quien lo tiene</h3>
               <p className="benefit-desc">
                 ¿El solicitante no tiene una credencial? Pídele permiso para consultar a su empleador, su
-                universidad o su aseguradora. Aprueba desde su wallet, campo por campo, y recibes el dato
+                universidad o su aseguradora. Aprueba desde la app de Veris, campo por campo, y recibes el dato
                 actual, firmado por quien lo entrega y cifrado para ti. El permiso tiene plazo y la persona
                 lo puede retirar.
               </p>

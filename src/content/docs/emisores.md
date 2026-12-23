@@ -4,7 +4,7 @@ Esta guía describe cómo una institución —un empleador, un banco, una univer
 
 **Lo que no cambia en tu sistema:** nada. La integración ocurre a través de un adaptador que consulta tu API existente; no se reemplaza tu sistema de gestión ni se migran datos.
 
-**Dos modos de emisión.** En el flujo *pull*, la persona pide la credencial desde la wallet cuando la necesita. En el flujo *push*, tu sistema la emite proactivamente —al cerrar una nómina, por ejemplo— y queda esperando en el teléfono de cada trabajador.
+**Dos modos de emisión.** En el flujo *pull*, la persona pide la credencial desde la app de Veris —la *wallet*, en esta guía— cuando la necesita. En el flujo *push*, tu sistema la emite proactivamente —al cerrar una nómina, por ejemplo— y queda esperando en el teléfono de cada trabajador.
 
 **Base URL:** `https://<tu-adapter>/api` · **API v1 · preproducción**
 
@@ -30,7 +30,7 @@ Ver sección [5. Seguridad de webhooks](#5-seguridad-de-webhooks-firma-hmac-sha2
 
 ## 2. Flujo Pull — emisión a demanda
 
-El usuario solicita la credencial activamente desde la Veris Wallet.
+El usuario solicita la credencial activamente desde la wallet.
 
 ```
 Wallet ──► POST /api/issue ──► Adapter ──► API interna del emisor ──► SD-JWT ──► Wallet

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import s from "./dataPermission.module.css";
 
-/** Solicitud de ejemplo, con los mismos datos que muestra la wallet al pedir un permiso. */
+/** Solicitud de ejemplo, con los mismos datos que muestra la app al pedir un permiso. */
 const CAMPOS = [
   { nombre: "Empleador", marcado: true },
   { nombre: "Sueldo líquido por mes", marcado: true },
@@ -10,14 +10,14 @@ const CAMPOS = [
 
 const PASOS = [
   ["Una institución pide el dato", "Una inmobiliaria necesita confirmar una renta. En vez de pedir liquidaciones en PDF, pide permiso."],
-  ["La persona decide campo por campo", "Ve en su wallet quién pide, a quién, para qué y por cuántos días. Su aprobación queda firmada con su clave."],
+  ["La persona decide campo por campo", "Ve en la app de Veris quién pide, a quién, para qué y por cuántos días. Su aprobación queda firmada con su clave."],
   ["Quien tiene el dato lo entrega", "El empleador comprueba esa firma y responde solo lo aprobado. El dato viaja cifrado: Veris lo transporta, pero no puede leerlo."],
-  ["El permiso se puede retirar", "La persona ve cada consulta en su wallet. Si retira el permiso, la consulta siguiente ya no recibe nada."],
+  ["El permiso se puede retirar", "La persona ve cada consulta en la app. Si retira el permiso, la consulta siguiente ya no recibe nada."],
 ];
 
 const TAMBIEN = [
-  ["Login sin contraseña", "Tus usuarios entran a tu portal con su wallet. Cada portal recibe un identificador distinto, que no sirve para cruzar personas entre sitios.", "/docs/verificacion#login-sin-contrasena", "Ver cómo se integra"],
-  ["Un QR que no se puede reutilizar", "Cada verificación usa un código de un solo uso, y la wallet firma que quien presenta la credencial es su titular.", "/docs/verificacion", "Ver los pasos"],
+  ["Login sin contraseña", "Tus usuarios entran a tu portal con la app de Veris. Cada portal recibe un identificador distinto, que no sirve para cruzar personas entre sitios.", "/docs/verificacion#login-sin-contrasena", "Ver cómo se integra"],
+  ["Un QR que no se puede reutilizar", "Cada verificación usa un código de un solo uso, y la app firma que quien presenta la credencial es su titular.", "/docs/verificacion", "Ver los pasos"],
   ["Borrar la cuenta desde la app", "La persona puede eliminar su cuenta cuando quiera. Sus credenciales quedan revocadas y sus permisos, retirados.", "/users#privacidad", "Ver la privacidad"],
 ];
 
@@ -42,7 +42,7 @@ export default function DataPermission() {
             ))}
           </ol>
 
-          <figure className={s.phone} data-reveal="" aria-label="Ejemplo de una solicitud de permiso en la wallet">
+          <figure className={s.phone} data-reveal="" aria-label="Ejemplo de una solicitud de permiso en la app de Veris">
             <div className={s.phoneTop}>Solicitud de permiso</div>
             <strong className={s.who}>Una inmobiliaria</strong>
             <p className={s.ask}>solicita acceder a tus datos</p>

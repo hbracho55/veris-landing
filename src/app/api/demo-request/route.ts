@@ -95,7 +95,7 @@ export async function POST(request: Request) {
   }
 
   const fromAddress = process.env.RESEND_FROM_EMAIL ?? "onboarding@resend.dev";
-  const toAddress = process.env.RESEND_TO_EMAIL ?? "verisprotocol@gmail.com";
+  const toAddress = process.env.RESEND_TO_EMAIL ?? "contacto@verisprotocol.cl";
 
   const interestLabel = INTEREST_LABEL[interest];
   const subject = `Nueva solicitud de demo — ${company}`;

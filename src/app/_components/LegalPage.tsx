@@ -2,7 +2,7 @@ import { docsStyles } from "../docs/docsStyles";
 
 /** Quién responde por los datos. Aparece en la privacidad y en el borrado de cuenta. */
 export const RESPONSABLE = "Héctor Bracho";
-export const CORREO = "verisprotocol@gmail.com";
+export const CORREO = "contacto@verisprotocol.cl";
 export const ACTUALIZADO = "23 de diciembre de 2026";
 
 type Seccion = { id: string; titulo: string; contenido: React.ReactNode };

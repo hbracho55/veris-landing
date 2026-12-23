@@ -23,7 +23,7 @@ const DATOS = [
 ];
 
 const PERMISOS = [
-  ["Cámara", "Leer códigos QR y tomar las fotos de tu documento y de tu rostro."],
+  ["Cámara", "Leer códigos QR, leer en el teléfono los datos impresos al reverso de tu cédula y tomar las fotos de tu rostro."],
   ["NFC", "Leer el chip de tu documento de identidad."],
   ["Face ID o huella", "Abrir la app y confirmar lo que compartes. Lo comprueba tu teléfono: Veris no recibe tu huella ni los datos de Face ID."],
   ["Avisos", "Avisarte de credenciales y solicitudes. Puedes desactivarlos en los ajustes del teléfono."],
@@ -42,7 +42,7 @@ export default function Privacidad() {
             <ul>
               <li>Tus credenciales se guardan cifradas <strong>en tu teléfono</strong>. Veris no guarda una copia.</li>
               <li>Veris sí guarda los datos de tu cuenta: nombre, correo, documento de identidad y un historial de actividad.</li>
-              <li>Al registrarte, las fotos de tu documento y de tu rostro se envían a un servicio de Microsoft para comprobar que eres tú. Veris no las guarda.</li>
+              <li>Al registrarte, la foto del chip de tu cédula y las fotos de tu rostro se envían a un servicio de Microsoft para comprobar que eres tú. Veris no las guarda.</li>
               <li>No vendemos tus datos ni los usamos para publicidad.</li>
               <li>Puedes <Link href="/eliminar-cuenta">eliminar tu cuenta</Link> cuando quieras.</li>
             </ul>
@@ -106,18 +106,21 @@ export default function Privacidad() {
             <>
               <p>
                 Nadie debería poder registrarse con tu documento. Por eso, al crear tu cuenta o agregar un documento,
-                la app puede pedirte:
+                la app te pide:
               </p>
               <ul>
-                <li><strong>Leer el chip de tu documento</strong>, que incluye tus datos y tu foto. Veris los recibe para comprobar que los firmó el Registro Civil, y no guarda los archivos del chip.</li>
-                <li><strong>Una foto de tu documento y fotos de tu rostro</strong>, para comparar que son la misma persona y que estás frente a la cámara.</li>
+                <li><strong>Leer el chip de tu cédula</strong>, que incluye tus datos y tu foto. Veris los recibe para comprobar que los firmó el Registro Civil, y no guarda los archivos del chip.</li>
+                <li><strong>Tomarte fotos del rostro</strong>, para compararlas con la foto del chip y comprobar que estás frente a la cámara.</li>
                 <li><strong>Consultar tu RUT, nombre y fecha de nacimiento</strong> en el Registro Civil.</li>
               </ul>
               <p>
+                Por ahora, la única forma de crear una cuenta es leer el chip con un teléfono que tenga NFC. No
+                aceptamos una foto de la cédula, porque no da suficiente seguridad de que el documento sea auténtico.
+              </p>
+              <p>
                 Tu rostro es un dato sensible. Las fotos pasan por los servidores de Veris, que no las guardan, hacia
-                dos servicios de Microsoft Azure: uno compara los rostros y otro lee el documento. Según Microsoft, las
-                fotos del rostro no se guardan después del análisis, los datos que se calculan a partir de él se borran
-                en un máximo de 24 horas, y la foto del documento y lo que se leyó de ella, a las 24 horas.
+                un servicio de Microsoft Azure que compara los rostros. Según Microsoft, las fotos no se guardan después
+                del análisis, y los datos que se calculan a partir de ellas se borran en un máximo de 24 horas.
               </p>
               <p>
                 Veris guarda tu RUT y el resultado: si cada comprobación se superó o no. No usamos tu rostro para otra
@@ -144,7 +147,7 @@ export default function Privacidad() {
               </p>
               <h3>Con los servicios que usa Veris</h3>
               <ul>
-                <li><strong>Microsoft Azure:</strong> comprobación del rostro y lectura del documento.</li>
+                <li><strong>Microsoft Azure:</strong> comparación del rostro.</li>
                 <li><strong>Registro Civil,</strong> o un proveedor que lo consulta: validación de tu identidad.</li>
                 <li><strong>Apple y Google:</strong> envío de avisos y comprobación de que la app y el teléfono son auténticos. La app también usa una herramienta de Google que lee textos y códigos QR en el propio teléfono y puede enviarle datos técnicos de su funcionamiento.</li>
                 <li><strong>Un proveedor de correo:</strong> envío de códigos de verificación.</li>

@@ -108,7 +108,7 @@ export default async function Guia({ params }: { params: Promise<{ slug: string 
 
         <div className="dk-foot">
           ¿Algo no queda claro o falta un caso? Escríbenos a{" "}
-          <a href="mailto:verisprotocol@gmail.com">verisprotocol@gmail.com</a> — las guías se
+          <a href="mailto:contacto@verisprotocol.cl">contacto@verisprotocol.cl</a> — las guías se
           corrigen con lo que preguntan quienes integran.
         </div>
       </div>

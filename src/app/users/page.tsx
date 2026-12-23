@@ -271,6 +271,7 @@ const FAQS = [
   { q: "¿Qué pasa si pierdo el teléfono?", a: "Nadie puede usar tu app de Veris sin tu autenticación biométrica. Para recuperar tu cuenta en otro teléfono necesitas tu frase de recuperación de 12 palabras: anótala en papel y guárdala en un lugar seguro, porque Veris no tiene una copia." },
   { q: "¿Puedo compartir solo una parte de mi información?", a: "Sí, y eso es exactamente el punto. Tú eliges qué compartir, con quién y para qué, campo por campo. Puedes mostrar tu empleador y no tu cargo, por ejemplo." },
   { q: "¿Una institución puede pedirle mis datos a otra?", a: "Solo si tú lo apruebas. Te llega una solicitud a la app con quién pide, a quién, qué datos, para qué y por cuántos días. Eliges qué campos compartes y tu aprobación queda firmada. Después ves cada consulta y puedes retirar el permiso cuando quieras." },
+  { q: "¿Qué necesito para crear mi cuenta?", a: "Ser mayor de 18 años, tener tu cédula de identidad chilena vigente y un teléfono con NFC y con huella o Face ID. La app lee el chip de la cédula para comprobar que es auténtica y que es tuya. Por ahora es la única forma de registrarse: no aceptamos una foto de la cédula." },
   { q: "¿Puedo borrar mi cuenta?", a: "Sí, desde la configuración de la app. Se borran tus datos de la cuenta, tus credenciales quedan revocadas y tus permisos, retirados. No se puede deshacer. Las instituciones conservan los datos que ya recibieron, y Veris guarda un registro de actividad sin tu nombre ni tu RUT." },
 ];
 

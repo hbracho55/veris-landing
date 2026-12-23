@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useEffect } from "react";
 import DemoTrigger from "../_components/DemoTrigger";
 
@@ -249,7 +250,7 @@ export default function IssuersPage() {
             <p className="hero-sub">
               Tu organización ya genera los datos más valiosos de tus usuarios — laborales, clínicos, académicos o de identidad. Veris te da la
               infraestructura para convertirlos en <strong>credenciales digitales verificables</strong> que cualquier institución valida en segundos, crear un nuevo canal
-              de ingresos y cumplir con la normativa vigente — sin tocar tu arquitectura core.
+              de ingresos y avanzar en protección de datos — sin tocar tu arquitectura core.
             </p>
             <div className="hero-actions">
               <DemoTrigger className="btn-primary">Agendar una demo →</DemoTrigger>
@@ -271,7 +272,7 @@ export default function IssuersPage() {
                 <div className="step-icon s2">🔐</div>
                 <div className="step-content">
                   <div className="step-title">Veris firma y cifra criptográficamente</div>
-                  <div className="step-desc">Sin almacenar datos personales</div>
+                  <div className="step-desc">Sin guardar el contenido</div>
                 </div>
               </div>
               <div className="step-arrow">↓</div>
@@ -301,7 +302,7 @@ export default function IssuersPage() {
                 </div>
                 <div className="stat-item">
                   <div className="stat-num">$0</div>
-                  <div className="stat-label">Costo datos</div>
+                  <div className="stat-label">Costo por emitir</div>
                 </div>
               </div>
             </div>
@@ -489,21 +490,19 @@ export default function IssuersPage() {
             </div>
             <div className="benefit-card bc-magenta fade-in" style={{ transitionDelay: ".2s" }}>
               <div className="benefit-icon bi-magenta">🔒</div>
-              <h3>Protección de marca garantizada</h3>
+              <h3>Protección para tu marca</h3>
               <p>
-                Las credenciales emitidas con Veris son criptográficamente inmutables. El fraude
-                documental que hoy daña tu reputación deja de ser posible.
+                Cada credencial va firmada por tu organización. Si alguien la altera, la verificación lo detecta, y un documento adulterado no pasa a tu nombre.
               </p>
               <div className="benefit-highlight m">Firma W3C Verifiable Credentials estándar</div>
             </div>
             <div className="benefit-card bc-green fade-in" style={{ transitionDelay: ".3s" }}>
               <div className="benefit-icon bi-green">⚙️</div>
-              <h3>Cero carga operativa adicional</h3>
+              <h3>Menos carga operativa</h3>
               <p>
-                Sin almacenamiento de datos personales. Sin responsabilidad sobre brechas. Sin
-                llamadas de verificación. Tu equipo de soporte deja de ser parte del flujo de validación.
+                Quien recibe la credencial la comprueba sin llamarte ni escribirte. Tu equipo de soporte deja de ser parte de ese flujo.
               </p>
-              <div className="benefit-highlight g">Cero fuga de datos desde el diseño</div>
+              <div className="benefit-highlight g">Veris no guarda el contenido de las credenciales</div>
             </div>
             <div className="benefit-card bc-blue fade-in" style={{ transitionDelay: ".4s" }}>
               <div className="benefit-icon bi-blue">📊</div>
@@ -516,13 +515,13 @@ export default function IssuersPage() {
             </div>
             <div className="benefit-card bc-magenta fade-in" style={{ transitionDelay: ".5s" }}>
               <div className="benefit-icon bi-magenta">✅</div>
-              <h3>Cumplimiento normativo automático</h3>
+              <h3>Preparado para la protección de datos</h3>
               <p>
                 Portabilidad, consentimiento explícito y minimización de datos incorporados en el
-                flujo. Cumples con la Ley de Protección de Datos y normativas sectoriales sin rediseñar tu arquitectura.
+                flujo. Te ayuda a prepararte para la Ley 21.719, que rige desde octubre de 2027. Tu organización sigue siendo responsable de los datos que trata.
               </p>
               <div className="benefit-highlight m">
-                Compatible con Regulaciones Chilenas e Internacionales
+                La persona aprueba cada uso
               </div>
             </div>
             <div className="benefit-card bc-green fade-in" style={{ transitionDelay: ".6s" }}>
@@ -533,6 +532,17 @@ export default function IssuersPage() {
                 más — es posicionarte como la fuente de verdad de tu sector, antes que lo haga otro.
               </p>
               <div className="benefit-highlight g">Ventaja de primer movimiento en LATAM</div>
+            </div>
+            <div className="benefit-card bc-blue fade-in" style={{ gridColumn: "1 / -1" }}>
+              <div className="benefit-icon bi-blue">🔗</div>
+              <h3>Nuevo: responde sin emitir una credencial</h3>
+              <p>
+                ¿Tienes los datos, pero no quieres emitirle una credencial a cada persona? Otra institución te
+                pide el dato, la persona aprueba en su wallet qué campos compartir y tu sistema responde solo
+                eso. Tu conector comprueba la firma de la persona antes de entregar, y el dato sale cifrado
+                para quien lo pidió: Veris no puede leerlo.
+              </p>
+              <Link href="/docs/datos-con-permiso" className="benefit-highlight" style={{ display: "block" }}>Leer la guía técnica →</Link>
             </div>
           </div>
         </div>
@@ -574,10 +584,9 @@ export default function IssuersPage() {
             </div>
             <div className="pillar">
               <div className="pillar-icon">🗂️</div>
-              <h3>Zero Data Liability</h3>
+              <h3>Datos mínimos</h3>
               <p>
-                Los datos personales no se almacenan en Veris. El emisor nunca acumula
-                responsabilidad sobre información sensible de terceros.
+                Veris no guarda el contenido de las credenciales: viven en el teléfono de cada persona.
               </p>
               <div className="pillar-tag pt-magenta">Compliance</div>
             </div>
@@ -604,9 +613,9 @@ export default function IssuersPage() {
             {[
               "W3C Verifiable Credentials",
               "OpenID Connect",
-              "Ley 21.096 — Protección de Datos",
+              "Ley 21.719 — Protección de Datos",
               "Ley Fintech",
-              "ISO 27001 aligned",
+              
             ].map((label) => (
               <div
                 key={label}
@@ -710,7 +719,7 @@ export default function IssuersPage() {
                   <div className="int-dot"></div>
                   <div>
                     <div className="int-text">API REST documentada</div>
-                    <div className="int-sub">SDK disponible para los principales lenguajes</div>
+                    <div className="int-sub">Se integra desde cualquier lenguaje que haga peticiones HTTP</div>
                   </div>
                 </div>
                 <div className="int-item">

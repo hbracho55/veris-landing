@@ -296,7 +296,7 @@ export default function EmployerPage() {
               <a href="#como-funciona" className="btn-outline">Ver cómo funciona</a>
             </div>
             <div className="hero-proof">
-              <div className="proof-item"><strong>0</strong>llamadas de verificación</div>
+              <div className="proof-item"><strong>Sin</strong>llamadas por cada credencial</div>
               <div className="proof-divider"></div>
               <div className="proof-item"><strong>&lt;2s</strong>para verificar un certificado</div>
               <div className="proof-divider"></div>
@@ -457,8 +457,8 @@ export default function EmployerPage() {
                     <div className="pd-label">llamadas de verificación que su equipo debe responder</div>
                   </div>
                   <div className="pd-item">
-                    <div className="pd-num">48h</div>
-                    <div className="pd-label">tiempo promedio de verificación manual en Chile</div>
+                    <div className="pd-num">Horas o días</div>
+                    <div className="pd-label">puede tardar una verificación manual</div>
                   </div>
                   <div className="pd-item">
                     <div className="pd-num a">&lt;2s</div>
@@ -508,7 +508,7 @@ export default function EmployerPage() {
             <div className="sol-step reveal reveal-delay-4">
               <div className="step-num sn-4">4</div>
               <h3>El tercero verifica en &lt;2 segundos</h3>
-              <p>Sin llamar a su empresa. El certificado es auténtico, vigente e imposible de falsificar.</p>
+              <p>Sin llamar a su empresa. Comprueba que el certificado es auténtico, está vigente y no fue alterado.</p>
             </div>
             <div className="sol-step reveal" style={{ transitionDelay: ".5s" }}>
               <div className="step-num sn-5">5</div>
@@ -593,22 +593,21 @@ export default function EmployerPage() {
           <div className="benefits-grid">
             <div className="benefit-card bc-a reveal reveal-delay-1">
               <div className="benefit-icon bi-a">📵</div>
-              <div className="benefit-title">Cero llamadas de verificación</div>
+              <div className="benefit-title">Menos llamadas de verificación</div>
               <div className="benefit-desc">
                 Los bancos y terceros verifican el documento directamente desde la app del
-                colaborador. RR.HH. deja de responder consultas de verificación — para siempre.
+                colaborador. RR.HH. no tiene que responder una consulta por cada uno.
               </div>
               <div className="benefit-hl bh-a">Horas de RR.HH. recuperadas cada mes</div>
             </div>
             <div className="benefit-card bc-g reveal reveal-delay-2">
               <div className="benefit-icon bi-g">🔒</div>
-              <div className="benefit-title">Documentos imposibles de falsificar</div>
+              <div className="benefit-title">Documentos que revelan cualquier alteración</div>
               <div className="benefit-desc">
                 Cada certificado está firmado digitalmente por su empresa. Cualquier
-                alteración lo invalida automáticamente — nadie puede usar un documento
-                falso con el nombre de su empresa.
+                alteración lo invalida automáticamente — un documento adulterado no pasa la verificación.
               </div>
-              <div className="benefit-hl bh-g">Protección de marca garantizada</div>
+              <div className="benefit-hl bh-g">Protección para su marca</div>
             </div>
             <div className="benefit-card bc-a reveal reveal-delay-3">
               <div className="benefit-icon bi-a">💰</div>
@@ -665,8 +664,7 @@ export default function EmployerPage() {
                 <em style={{ color: "var(--magenta-s)" }}>El colaborador decide qué comparte.</em>
               </h2>
               <p className="s-sub s-sub-white">
-                Veris no almacena datos de sus colaboradores. Los certificados viven en el
-                teléfono de cada persona — Veris solo verifica la autenticidad cuando se presentan.
+                Los certificados viven en el teléfono de cada persona y Veris no guarda su contenido — Veris solo verifica la autenticidad cuando se presentan.
               </p>
               <div className="sec-pillars">
                 <div className="pillar">
@@ -685,7 +683,7 @@ export default function EmployerPage() {
                     Si un colaborador deja la empresa, su credencial se invalida
                     de inmediato en todo el sistema.
                   </div>
-                  <span className="pillar-badge pb-green">Vigencia garantizada</span>
+                  <span className="pillar-badge pb-green">Vigencia comprobada</span>
                 </div>
                 <div className="pillar">
                   <div className="pillar-ico">📊</div>
@@ -709,13 +707,13 @@ export default function EmployerPage() {
             </div>
             <div className="reveal" style={{ transitionDelay: ".2s" }}>
               <div className="compliance-box">
-                <div className="compliance-title">Estándares y normativas cubiertas</div>
+                <div className="compliance-title">Estándares y marco normativo</div>
                 <div className="ci-items">
                   {[
-                    { text: "Ley 21.096 — Protección de Datos Personales", tag: "Chile" },
+                    { text: "Ley 21.719 — Protección de Datos Personales", tag: "Chile" },
                     { text: "Ley Fintech — Portabilidad financiera", tag: "Financiero" },
                     { text: "W3C Verifiable Credentials", tag: "Internacional" },
-                    { text: "ISO 27001 aligned", tag: "Seguridad" },
+                    
                     { text: "Dirección del Trabajo — Certificación laboral", tag: "Laboral" },
                   ].map((item) => (
                     <div className="ci-item" key={item.text}>

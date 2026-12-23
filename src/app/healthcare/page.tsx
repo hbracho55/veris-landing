@@ -283,18 +283,18 @@ export default function HealthcarePage() {
               Su clínica tiene la obligación de interoperar. Veris convierte esa obligación en <em>ventaja competitiva.</em>
             </h1>
             <p className="hero-sub">
-              La Ley 21.668 obliga a todos los prestadores de salud a compartir datos clínicos de sus pacientes con otros prestadores autorizados. Veris permite cumplir esa ley desde el primer día — y le da al paciente control real sobre su información.
+              La Ley 21.668 exige a los prestadores adoptar medidas para que sus fichas clínicas interoperen con las de otros. Veris le ayuda a avanzar con el estándar HL7 FHIR, y le da al paciente control sobre lo que autoriza.
             </p>
             <div className="hero-ctas">
               <DemoTrigger className="btn-primary">Agendar una demo →</DemoTrigger>
               <a href="#como-funciona" className="btn-outline">Ver cómo funciona</a>
             </div>
             <div className="hero-proof">
-              <div className="proof-item"><strong>Ley 21.668</strong>desde el primer día</div>
+              <div className="proof-item"><strong>FHIR R4</strong>estándar clínico</div>
               <div className="proof-divider"></div>
               <div className="proof-item"><strong>&lt;2s</strong>verificación de credencial</div>
               <div className="proof-divider"></div>
-              <div className="proof-item"><strong>6</strong>artículos cubiertos</div>
+              <div className="proof-item"><strong>8</strong>tipos de datos</div>
             </div>
           </div>
           <div className="hero-right">
@@ -331,24 +331,24 @@ export default function HealthcarePage() {
                 <div className="flow-step">
                   <div className="flow-icon fi-4">✅</div>
                   <div style={{ flex: 1 }}>
-                    <div className="flow-title">Su clínica cumple la ley y el paciente controla sus datos</div>
-                    <div className="flow-sub">Trazabilidad completa para MINSAL</div>
+                    <div className="flow-title">Su clínica interopera y el paciente ve quién consultó</div>
+                    <div className="flow-sub">Registro de cada consulta</div>
                   </div>
                   <div className="flow-check">✓</div>
                 </div>
               </div>
               <div className="hero-card-stats">
                 <div className="stat-col">
-                  <div className="stat-val green">Ley</div>
-                  <div className="stat-lab">21.668</div>
+                  <div className="stat-val green">FHIR</div>
+                  <div className="stat-lab">Estándar R4</div>
                 </div>
                 <div className="stat-col">
                   <div className="stat-val">&lt;2s</div>
                   <div className="stat-lab">Verificación</div>
                 </div>
                 <div className="stat-col">
-                  <div className="stat-val">6</div>
-                  <div className="stat-lab">Arts. cubiertos</div>
+                  <div className="stat-val">8</div>
+                  <div className="stat-lab">Tipos de datos</div>
                 </div>
               </div>
             </div>
@@ -378,10 +378,10 @@ export default function HealthcarePage() {
             <div className="reveal">
               <div className="s-tag">El problema</div>
               <h2 className="s-title">
-                Cumplir la Ley 21.668 es complejo y costoso si lo hace sola.
+                Interoperar es complejo y costoso si lo hace sola.
               </h2>
               <p className="s-sub">
-                Seis artículos clave definen qué datos deben ser portables y cómo deben estar disponibles para otros prestadores. Implementar todo eso desde cero requiere tiempo, presupuesto y expertise que la mayoría de las clínicas en Chile no tiene.
+                La Ley 21.668 modificó la Ley 20.584 para que las fichas clínicas interoperen y un profesional que atiende al paciente acceda a tiempo a lo necesario para su cuidado. Las condiciones las define un reglamento del Ministerio de Salud. Implementarlo desde cero requiere tiempo, presupuesto y especialistas.
               </p>
               <div className="prob-items">
                 <div className="prob-item reveal reveal-delay-1">
@@ -389,7 +389,7 @@ export default function HealthcarePage() {
                   <div>
                     <div className="pi-title">Plataforma de datos clínicos activa 24/7</div>
                     <div className="pi-desc">
-                      La ley exige una plataforma de datos clínicos permanentemente disponible que traduzca su base de datos propietaria al estándar internacional. Operarla desde cero es costoso.
+                      Para interoperar hace falta una plataforma disponible que traduzca su base de datos al estándar internacional. Operarla desde cero es costoso.
                     </div>
                   </div>
                 </div>
@@ -398,25 +398,25 @@ export default function HealthcarePage() {
                   <div>
                     <div className="pi-title">Sistema de autorización segura del paciente</div>
                     <div className="pi-desc">
-                      Debe implementar un sistema que gestione el consentimiento del paciente antes de cada acceso a sus datos — y que cumpla los estándares internacionales de autenticación.
+                      Cuando el acceso depende del permiso del paciente, necesita un sistema que lo pida, lo registre y permita retirarlo, con autenticación segura.
                     </div>
                   </div>
                 </div>
                 <div className="prob-item reveal reveal-delay-3">
                   <div className="pi-icon pi-g">📋</div>
                   <div>
-                    <div className="pi-title">Registro en el directorio nacional MINSAL</div>
+                    <div className="pi-title">Conexión con otros prestadores</div>
                     <div className="pi-desc">
-                      Su punto de conexión debe inscribirse en el directorio nacional que operará MINSAL/FONASA. Sin ese registro, la clínica no es reconocida como habilitada.
+                      Cada prestador usa sistemas distintos. Sin un estándar común, hay que construir una integración con cada uno.
                     </div>
                   </div>
                 </div>
                 <div className="prob-item reveal reveal-delay-4">
                   <div className="pi-icon pi-t">🗂️</div>
                   <div>
-                    <div className="pi-title">Auditoría y trazabilidad obligatoria</div>
+                    <div className="pi-title">Auditoría y trazabilidad</div>
                     <div className="pi-desc">
-                      La ley exige registro de quién accedió a qué datos, cuándo y bajo qué autorización del paciente. Implementar esa auditoría requiere infraestructura adicional.
+                      Saber quién accedió a qué datos, cuándo y con qué autorización requiere infraestructura adicional.
                     </div>
                   </div>
                 </div>
@@ -425,22 +425,22 @@ export default function HealthcarePage() {
             <div className="reveal" style={{ transitionDelay: ".2s" }}>
               <div className="prob-card">
                 <div className="prob-quote">
-                  &quot;La Ley 21.668 te obliga a exponer tu plataforma de datos de todas formas.{" "}
+                  &quot;Las fichas clínicas tienen que interoperar de todas formas.{" "}
                   <span>Veris toma esa misma plataforma</span>{" "}
                   y convierte cada consulta en una credencial que el paciente lleva en su app.&quot;
                 </div>
                 <div className="prob-data">
                   <div className="pd-item">
-                    <div className="pd-num g">Ley 21.668</div>
-                    <div className="pd-label">6 artículos que su clínica debe cumplir</div>
+                    <div className="pd-num g">FHIR R4</div>
+                    <div className="pd-label">estándar internacional de datos clínicos</div>
                   </div>
                   <div className="pd-item">
                     <div className="pd-num">&lt;2s</div>
                     <div className="pd-label">verificación con credencial Veris</div>
                   </div>
                   <div className="pd-item">
-                    <div className="pd-num t">6</div>
-                    <div className="pd-label">artículos cubiertos desde el primer día</div>
+                    <div className="pd-num t">8</div>
+                    <div className="pd-label">tipos de datos clínicos disponibles</div>
                   </div>
                   <div className="pd-item">
                     <div className="pd-num g">0</div>
@@ -459,10 +459,10 @@ export default function HealthcarePage() {
           <div className="sol-header reveal">
             <div className="s-tag">La solución</div>
             <h2 className="s-title">
-              Arquitectura de cumplimiento en dos capas. Su clínica no implementa <em>nada propio.</em>
+              Interoperabilidad en dos capas. Su clínica no implementa <em>nada propio.</em>
             </h2>
             <p className="s-sub" style={{ margin: "0 auto" }}>
-              Veris opera la plataforma de datos como servicio compartido y añade las credenciales verificables del paciente encima — cubriendo el 100% de los requisitos de la Ley 21.668.
+              Veris opera la plataforma de datos como servicio compartido y añade las credenciales verificables del paciente encima.
             </p>
           </div>
           <div className="sol-steps">
@@ -477,7 +477,7 @@ export default function HealthcarePage() {
               <div className="step-num sn-2">2</div>
               <h3>Opera la plataforma de datos clínicos</h3>
               <p>
-                Cumplimiento legal base para cualquier prestador autorizado.
+                Con el estándar HL7 FHIR R4, para los prestadores autorizados.
               </p>
             </div>
             <div className="sol-step reveal reveal-delay-3">
@@ -505,45 +505,45 @@ export default function HealthcarePage() {
             <div>
               <div className="s-tag">Beneficios para el sector salud</div>
               <h2 className="s-title">
-                Cumple la ley. <em>Diferénciese</em> de la competencia.
+                Interopere. <em>Diferénciese</em> de la competencia.
               </h2>
             </div>
             <p className="s-sub">
-              Veris no solo resuelve el cumplimiento legal — añade capacidades que hoy no existen en ningún sistema clínico chileno.
+              Veris no solo facilita la interoperabilidad: también le da al paciente control y visibilidad sobre sus datos.
             </p>
           </div>
           <div className="benefits-grid">
             <div className="benefit-card bc-g reveal reveal-delay-1">
               <div className="benefit-icon bi-g">✅</div>
-              <div className="benefit-title">Cumplimiento completo de la Ley 21.668</div>
+              <div className="benefit-title">Un avance concreto hacia la Ley 21.668</div>
               <div className="benefit-desc">
-                Los 6 artículos clave de la ley cubiertos desde el primer día. Sin infraestructura propia, sin equipo técnico dedicado, sin meses de implementación.
+                Intercambio de datos clínicos en HL7 FHIR R4, con permisos y registro de cada entrega. Las exigencias específicas las fija el reglamento del Ministerio de Salud, y las revisamos con su equipo legal.
               </div>
-              <div className="benefit-hl bh-g">6 artículos cubiertos desde el primer día</div>
+              <div className="benefit-hl bh-g">Sobre un estándar abierto</div>
             </div>
             <div className="benefit-card bc-t reveal reveal-delay-2">
               <div className="benefit-icon bi-t">🎛️</div>
               <div className="benefit-title">El paciente controla qué datos comparte</div>
               <div className="benefit-desc">
-                A diferencia del cumplimiento básico que entrega el expediente completo o nada, Veris permite al paciente revelar solo los campos que autoriza campo por campo.
+                En vez de entregar el expediente completo o nada, el paciente elige qué tipos de datos autoriza. Y al presentar una credencial, revela solo los campos necesarios.
               </div>
-              <div className="benefit-hl bh-t">Control selectivo por campo</div>
+              <div className="benefit-hl bh-t">Control por tipo de dato</div>
             </div>
             <div className="benefit-card bc-m reveal reveal-delay-3">
               <div className="benefit-icon bi-m">📲</div>
               <div className="benefit-title">Verificación sin integración entre clínicas</div>
               <div className="benefit-desc">
-                Otra clínica puede verificar datos del paciente escaneando un QR — sin conectarse a sus sistemas, sin acuerdos previos, incluso sin internet.
+                Otra clínica puede verificar datos del paciente escaneando un QR — sin conectarse a sus sistemas ni firmar acuerdos previos.
               </div>
-              <div className="benefit-hl bh-m">Funciona offline en la wallet del paciente</div>
+              <div className="benefit-hl bh-m">El paciente lleva sus credenciales en el teléfono</div>
             </div>
             <div className="benefit-card bc-g reveal reveal-delay-1">
               <div className="benefit-icon bi-g">🗂️</div>
-              <div className="benefit-title">Trazabilidad completa para MINSAL</div>
+              <div className="benefit-title">Registro de cada consulta</div>
               <div className="benefit-desc">
-                Registro de cada acceso con fecha, hora, institución y qué datos fueron consultados. Listo para auditorías del regulador.
+                Registro de cada acceso con fecha, hora, institución y qué datos fueron consultados. Útil para sus auditorías.
               </div>
-              <div className="benefit-hl bh-g">Auditoría lista para MINSAL</div>
+              <div className="benefit-hl bh-g">Quién, qué y cuándo</div>
             </div>
             <div className="benefit-card bc-t reveal reveal-delay-2">
               <div className="benefit-icon bi-t">📋</div>
@@ -551,7 +551,7 @@ export default function HealthcarePage() {
               <div className="benefit-desc">
                 Su clínica ve qué pacientes le han otorgado acceso, qué datos autorizaron y por cuánto tiempo. Puede solicitar acceso a nuevos pacientes desde el panel.
               </div>
-              <div className="benefit-hl bh-t">Diferenciador que no existe hoy en Chile</div>
+              <div className="benefit-hl bh-t">Permisos con plazo</div>
             </div>
             <div className="benefit-card bc-m reveal reveal-delay-3">
               <div className="benefit-icon bi-m">💸</div>
@@ -573,33 +573,32 @@ export default function HealthcarePage() {
           <div className="doc-header reveal">
             <div className="s-tag">Documentos verificables</div>
             <h2 className="s-title">
-              Los 6 artículos de la Ley 21.668 cubiertos por Veris.
+              Los datos clínicos que se pueden compartir.
             </h2>
             <p className="s-sub" style={{ margin: "0 auto", textAlign: "center" }}>
-              Selecciona el tipo de institución para ver los documentos específicos que Veris
-              puede convertir en credenciales verificables.
+              Qué datos puede autorizar un paciente y cómo administra su clínica los permisos.
             </p>
           </div>
 
           {/* Tabs */}
           <div className="doc-tabs">
             <button className="doc-tab-btn active-g" data-tab="clinicas">
-              📋 Artículos de la Ley
+              📋 Datos clínicos
             </button>
             <button className="doc-tab-btn" data-tab="isapres">
               🏥 Panel de Consentimientos
             </button>
           </div>
 
-          {/* Panel Artículos de la Ley */}
+          {/* Panel de datos clínicos */}
           <div id="panel-clinicas" className="doc-panel active doc-cards">
             {[
-              { n: "Art. 8", h: "Historia clínica completa", p: "El paciente puede autorizar a otro prestador a consultar su historia clínica completa desde su app.", b: "Interoperabilidad" },
-              { n: "Art. 9", h: "Resumen de alta", p: "El resumen de alta hospitalaria disponible como credencial verificable por cualquier prestador autorizado.", b: "Alta · Continuidad" },
-              { n: "Art. 10", h: "Certificados entre prestadores", p: "Diagnósticos y certificados clínicos intercambiables entre prestadores con consentimiento del paciente.", b: "Prestadores" },
-              { n: "Art. 11", h: "Laboratorio e imagenología", p: "Resultados de exámenes e imágenes verificables sin duplicar estudios en cada nueva institución.", b: "Lab · Imágenes" },
-              { n: "Art. 12", h: "Registro de vacunas", p: "El historial de vacunación del paciente disponible como credencial verificable en cualquier prestador.", b: "RNI · MINSAL" },
-              { n: "Art. 13", h: "Receta electrónica", p: "Las recetas médicas como credenciales verificables en farmacias y otros prestadores autorizados.", b: "Farmacias · Recetas" },
+              { n: "01", h: "Resumen clínico", p: "El paciente puede autorizar a otro prestador a consultar su resumen clínico desde su app.", b: "Interoperabilidad" },
+              { n: "02", h: "Diagnósticos", p: "Los diagnósticos registrados, para que otro prestador conozca los antecedentes del paciente.", b: "Continuidad" },
+              { n: "03", h: "Alergias", p: "Las alergias conocidas, a la vista de quien va a atender o recetar.", b: "Prestadores" },
+              { n: "04", h: "Laboratorio y mediciones", p: "Informes de laboratorio, exámenes y mediciones, para no repetir estudios en cada institución.", b: "Laboratorio" },
+              { n: "05", h: "Registro de vacunas", p: "El historial de vacunación del paciente disponible como credencial verificable en cualquier prestador.", b: "Vacunas" },
+              { n: "06", h: "Recetas médicas", p: "Las recetas médicas como credenciales verificables en farmacias y otros prestadores autorizados.", b: "Farmacias · Recetas" },
             ].map((d, i) => (
               <div className="doc-card reveal" style={{ transitionDelay: `${.08 * (i % 3 + 1)}s` }} key={d.n}>
                 <div className="doc-num g">{d.n}</div>
@@ -615,9 +614,9 @@ export default function HealthcarePage() {
             {[
               { n: "01", h: "Consentimientos activos", p: "Su clínica ve todos los pacientes que le han otorgado acceso activo, qué datos autorizaron y hasta cuándo.", b: "Panel · Clínica" },
               { n: "02", h: "Solicitudes pendientes", p: "Envíe solicitudes de acceso directamente al paciente desde el panel. El paciente aprueba o rechaza desde su app.", b: "Consentimiento · Digital" },
-              { n: "03", h: "Control granular por dato", p: "El paciente puede autorizar vacunas pero no diagnósticos psiquiátricos. El control es campo por campo.", b: "Privacidad · Paciente" },
-              { n: "04", h: "Consentimiento puntual o persistente", p: "El paciente puede autorizar una consulta específica o dar acceso por X días. Su clínica gestiona ambos tipos.", b: "Flexible · Configurable" },
-              { n: "05", h: "Historial de consultas", p: "Cada consulta a datos del paciente queda registrada con médico, fecha y tipo de dato. Auditoría completa.", b: "Trazabilidad · MINSAL" },
+              { n: "03", h: "Control granular por dato", p: "El paciente puede autorizar vacunas pero no diagnósticos psiquiátricos. Decide por tipo de dato.", b: "Privacidad · Paciente" },
+              { n: "04", h: "Permiso con plazo", p: "El paciente autoriza por una cantidad de días y puede retirar el permiso antes desde su app.", b: "Flexible · Configurable" },
+              { n: "05", h: "Historial de consultas", p: "Cada consulta a datos del paciente queda registrada con institución, fecha y tipo de dato.", b: "Trazabilidad" },
               { n: "06", h: "Sin acuerdos bilaterales", p: "Cualquier clínica registrada en Veris puede solicitar acceso — sin que su clínica tenga que firmar convenios previos.", b: "Interoperabilidad" },
             ].map((d, i) => (
               <div className="doc-card t reveal" style={{ transitionDelay: `${.08 * (i % 3 + 1)}s` }} key={d.n}>
@@ -633,13 +632,12 @@ export default function HealthcarePage() {
           <div className="fhir-box reveal">
             <div className="fhir-icon">🔬</div>
             <div className="fhir-text">
-              <h4>Compatibilidad con Ley 21.668 y estándar internacional de datos clínicos</h4>
+              <h4>Estándar internacional de datos clínicos</h4>
               <p>
-                Todas las credenciales del sector salud se emiten como recursos FHIR R4,
-                garantizando interoperabilidad con el ecosistema clínico chileno e internacional.
+                Los datos clínicos se intercambian como recursos FHIR R4, el estándar que facilita la interoperabilidad con otros sistemas clínicos.
               </p>
               <div className="fhir-badges">
-                {["Ley 21.668", "MINSAL", "HL7 FHIR R4", "Ley 21.096", "Superintendencia de Salud"].map(t => (
+                {["HL7 FHIR R4", "SMART on FHIR", "W3C Verifiable Credentials"].map(t => (
                   <span className="fhir-badge" key={t}>{t}</span>
                 ))}
               </div>
@@ -661,7 +659,7 @@ export default function HealthcarePage() {
                 <em style={{ color: "var(--magenta-s)" }}>no pueden comprometerse.</em>
               </h2>
               <p className="s-sub s-sub-white">
-                La interoperabilidad de datos clínicos es la información más sensible que existe. Veris fue diseñada para cumplir la Ley 21.668 sin que su clínica asuma responsabilidad sobre los datos de terceros.
+                Los datos clínicos son de los más sensibles que existen. Por eso cada acceso por Veris requiere un permiso vigente y queda registrado.
               </p>
               <div className="sec-pillars">
                 <div className="pillar">
@@ -678,29 +676,29 @@ export default function HealthcarePage() {
                 </div>
                 <div className="pillar">
                   <div className="pillar-ico">🗂️</div>
-                  <div className="pillar-name">Zero Data Liability</div>
-                  <div className="pillar-desc">Los datos clínicos del paciente no se almacenan en Veris. Sin responsabilidad sobre brechas de datos sensibles.</div>
+                  <div className="pillar-name">Datos mínimos</div>
+                  <div className="pillar-desc">Entre instituciones viaja solo lo que el paciente autorizó. Cada una sigue siendo responsable de los datos que guarda.</div>
                   <span className="pillar-badge pb-magenta">Compliance</span>
                 </div>
                 <div className="pillar">
                   <div className="pillar-ico">📋</div>
                   <div className="pillar-name">Consentimiento Explícito</div>
-                  <div className="pillar-desc">Cada acceso requiere autorización activa del paciente. Trazabilidad completa lista para auditores de salud.</div>
+                  <div className="pillar-desc">Cada acceso requiere autorización activa del paciente. Cada consulta queda registrada.</div>
                   <span className="pillar-badge pb-amber">Auditoría</span>
                 </div>
               </div>
             </div>
             <div className="reveal" style={{ transitionDelay: ".2s" }}>
               <div className="compliance-box">
-                <div className="compliance-title">Estándares y normativas cubiertas</div>
+                <div className="compliance-title">Estándares y marco normativo</div>
                 <div className="ci-items">
                   {[
                     { text: "HL7 FHIR R4", tag: "Salud · Internacional" },
                     { text: "W3C Verifiable Credentials", tag: "Identidad" },
-                    { text: "Ley 21.096 — Protección de Datos", tag: "Chile" },
-                    { text: "MINSAL — Interoperabilidad clínica", tag: "Salud Chile" },
-                    { text: "Superintendencia de Salud", tag: "Regulador" },
-                    { text: "ISO 27001 aligned", tag: "Seguridad" },
+                    { text: "Ley 21.719 — Protección de Datos", tag: "Chile" },
+                    { text: "Ley 21.668 — Interoperabilidad de fichas clínicas", tag: "Salud Chile" },
+                    
+                    
                   ].map((item) => (
                     <div className="ci-item" key={item.text}>
                       <div className="ci-check">✓</div>
@@ -781,12 +779,11 @@ export default function HealthcarePage() {
                 <div><span className="ck">{"{"}</span></div>
                 <div>&nbsp;&nbsp;<span className="ck">&quot;type&quot;</span>: <span className="cs">&quot;medical-history&quot;</span>,</div>
                 <div>&nbsp;&nbsp;<span className="ck">&quot;institution&quot;</span>: <span className="cs">&quot;mi-clinica&quot;</span>,</div>
-                <div>&nbsp;&nbsp;<span className="ck">&quot;articles&quot;</span>: <span className="cs">[&quot;Art.8&quot;,&quot;Art.9&quot;,&quot;Art.10&quot;,&quot;Art.11&quot;,&quot;Art.12&quot;,&quot;Art.13&quot;]</span>,</div>
                 <div>&nbsp;&nbsp;<span className="ck">&quot;consent_required&quot;</span>: <span className="cv">true</span></div>
                 <div><span className="ck">{"}"}</span></div>
                 <div>&nbsp;</div>
                 <div><span className="cc">{"// ← Panel de consentimientos activo"}</span></div>
-                <div><span className="cc">{"// ← Ley 21.668 cumplida"}</span></div>
+                <div><span className="cc">{"// ← Cada consulta queda registrada"}</span></div>
               </div>
             </div>
           </div>
@@ -798,10 +795,10 @@ export default function HealthcarePage() {
         <div className="cta-mesh"></div>
         <div className="cta-inner reveal">
           <div className="s-tag" style={{ display: "block", marginBottom: "1rem", color: "rgba(192,56,138,.85)" }}>
-            Piloto de cumplimiento Ley 21.668
+            Piloto de interoperabilidad clínica
           </div>
           <h2>
-            ¿Su clínica comienza a cumplir la ley <em>en menos de una semana?</em>
+            ¿Su clínica quiere empezar a interoperar <em>con un piloto?</em>
           </h2>
           <p className="cta-sub">
             Configure su plataforma de datos, active el panel de consentimientos y emita las primeras credenciales a sus pacientes. Sin infraestructura propia, sin cambios en su sistema clínico.
@@ -815,7 +812,7 @@ export default function HealthcarePage() {
           <div className="cta-trust">
             <div className="ct-item"><span className="ct-icon">✓</span> Sin costo de implementación</div>
             <div className="ct-item"><span className="ct-icon">✓</span> Sin cambios en su sistema</div>
-            <div className="ct-item"><span className="ct-icon">✓</span> Ley 21.668 cubierta</div>
+            <div className="ct-item"><span className="ct-icon">✓</span> Estándar HL7 FHIR R4</div>
             <div className="ct-item"><span className="ct-icon">✓</span> Panel de consentimientos incluido</div>
           </div>
         </div>

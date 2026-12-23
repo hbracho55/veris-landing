@@ -18,6 +18,11 @@ const GUIAS = {
     descripcion:
       "Guía de integración de Veris para verificadores: los seis pasos de la verificación, endpoints, niveles de confianza y pruebas de rango.",
   },
+  "datos-con-permiso": {
+    titulo: "Pedir y entregar datos con permiso",
+    descripcion:
+      "Guía de Veris para pedirle datos a otra institución con el permiso firmado de la persona: conector, solicitud, consulta y datos disponibles.",
+  },
 } as const;
 
 type Slug = keyof typeof GUIAS;

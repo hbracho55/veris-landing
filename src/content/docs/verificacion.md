@@ -44,7 +44,7 @@ Verificador                          Titular (wallet)
      │     ← resultado en < 2 s             │
 ```
 
-La wallet no muestra un QR con la credencial: cualquiera podría fotografiarlo y presentarlo por su titular.
+La wallet no muestra un QR con la credencial: cualquiera podría fotografiarlo y presentarlo por su titular. Además, al presentarla firma con la clave del titular una prueba atada a esa sesión, así que una copia de la credencial no basta para usarla.
 
 ---
 
@@ -126,6 +126,8 @@ El verificador funciona además como proveedor OpenID Connect, con `Authorizatio
 ```
 GET /.well-known/openid-configuration
 ```
+
+El `sub` que recibes identifica a la persona **solo en tu portal**: es estable entre visitas, y otro portal recibe uno distinto para la misma persona. Úsalo como identificador de cuenta en vez del RUT o el correo. No es el identificador de la persona en Veris ni permite cruzarla con otros sitios.
 
 ---
 

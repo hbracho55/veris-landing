@@ -267,7 +267,7 @@ export default function FinancialPage() {
               <div className="proof-item">Sin frincción para el cliente
               </div>
               <div className="proof-divider"></div>
-              <div className="proof-item">Flujos 100% automáticos</div>
+              <div className="proof-item">Flujos automáticos</div>
             </div>
           </div>
         </div>
@@ -322,7 +322,7 @@ export default function FinancialPage() {
                 <div className="prob-quote">
                   &quot;El banco no necesita <span>más documentos</span> — necesita
                   saber que los documentos que recibe son reales. Eso es exactamente
-                  lo que Veris garantiza.&quot;
+                  lo que Veris comprueba.&quot;
                 </div>
                 <p style={{ fontSize: ".82rem", color: "var(--muted)", lineHeight: 1.65 }}>
                   Veris no reemplaza los sistemas del banco. Se conecta a ellos y convierte
@@ -331,12 +331,12 @@ export default function FinancialPage() {
                 </p>
                 <div className="prob-data">
                   <div className="pd-item">
-                    <div className="pd-num b">81%</div>
-                    <div className="pd-label">de ataques digitales vía credenciales comprometidas</div>
+                    <div className="pd-num b">Sin claves</div>
+                    <div className="pd-label">que robar o reutilizar: el cliente entra con su wallet</div>
                   </div>
                   <div className="pd-item">
-                    <div className="pd-num">48h</div>
-                    <div className="pd-label">tiempo promedio de validación manual en Chile</div>
+                    <div className="pd-num">Horas o días</div>
+                    <div className="pd-label">puede tardar una validación manual</div>
                   </div>
                   <div className="pd-item">
                     <div className="pd-num b">&lt;2s</div>
@@ -434,7 +434,7 @@ export default function FinancialPage() {
           </div>
           <div className="benefits-grid">
             <div className="benefit-card reveal reveal-delay-1">
-              <Image src="/images/financial-beneficio-fraude.webp" alt="Fraude eliminado desde el origen: credenciales firmadas por la institución de origen; toda alteración invalida la credencial automáticamente. Cero documentos falsificados posibles." width={1920} height={1200} sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 380px" />
+              <Image src="/images/financial-beneficio-alteracion.webp" alt="Toda alteración se detecta: credenciales firmadas por la institución de origen; toda alteración invalida la credencial automáticamente. Un documento adulterado no pasa." width={1920} height={1200} sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 380px" />
             </div>
             <div className="benefit-card reveal reveal-delay-2">
               <Image src="/images/financial-beneficio-procesos.webp" alt="Procesos que pasan de días a segundos: validación en menos de 2 segundos para activar un crédito, una cuenta o un producto cuando el cliente califica. Conversión inmediata, sin abandonos." width={1920} height={1200} sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 380px" />
@@ -446,7 +446,7 @@ export default function FinancialPage() {
               <Image src="/images/financial-beneficio-experiencia.webp" alt="Experiencia del cliente sin fricción: un escaneo de QR reemplaza formularios, adjuntos y llamadas. Mayor tasa de conversión y retención." width={1920} height={1200} sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 380px" />
             </div>
             <div className="benefit-card reveal reveal-delay-2">
-              <Image src="/images/financial-beneficio-trazabilidad.webp" alt="Trazabilidad completa para reguladores: registra fecha, hora e información consultada en cada verificación, como evidencia para auditorías KYC, AML y cumplimiento normativo. Compliance automatizado." width={1920} height={1200} sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 380px" />
+              <Image src="/images/financial-beneficio-trazabilidad-v2.webp" alt="Trazabilidad completa para reguladores: registra fecha, hora e información consultada en cada verificación, como evidencia para auditorías KYC, AML y cumplimiento normativo. Evidencia para tus auditorías." width={1920} height={1200} sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 380px" />
             </div>
             <div className="benefit-card reveal reveal-delay-3">
               <Image src="/images/financial-beneficio-diferenciacion.webp" alt="Diferenciación real en el mercado: verificación instantánea y sin papeles, una ventaja competitiva que los clientes notan y recomiendan. Ventaja de primer movimiento." width={1920} height={1200} sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 380px" />
@@ -466,27 +466,26 @@ export default function FinancialPage() {
                 <em style={{ color: "var(--magenta-s)" }}>El cliente protege lo que es suyo.</em>
               </h2>
               <p className="s-sub s-sub-white">
-                Veris no almacena datos personales. La información viaja directamente
-                desde la app del cliente al banco — Veris solo verifica la autenticidad.
+                Veris comprueba lo que el cliente presenta y le entrega el resultado al banco, sin guardar los datos revelados.
               </p>
               <div className="sec-pillars">
                 <div className="pillar"><Image src="/images/financial-seguridad-minimizacion-v2.webp" alt="Solo lo necesario: si el banco necesita saber si la renta supera un umbral, recibe eso, no el monto exacto. Minimización." width={1920} height={1200} sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 270px" /></div>
-                <div className="pillar"><Image src="/images/financial-seguridad-integridad-v2.webp" alt="Imposible de falsificar: cada credencial está firmada por la institución emisora y cualquier alteración la invalida automáticamente. Integridad." width={1920} height={1200} sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 270px" /></div>
+                <div className="pillar"><Image src="/images/financial-seguridad-integridad-v3.webp" alt="Toda alteración se detecta: cada credencial está firmada por la institución emisora y cualquier alteración la invalida automáticamente. Integridad." width={1920} height={1200} sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 270px" /></div>
                 <div className="pillar"><Image src="/images/financial-seguridad-trazabilidad-v2.webp" alt="Auditoría completa: registro de cada verificación con fecha, hora e información consultada. Trazabilidad." width={1920} height={1200} sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 270px" /></div>
                 <div className="pillar"><Image src="/images/financial-seguridad-transparencia-v2.webp" alt="Control del cliente: el cliente aprueba cada solicitud y ve en su app quién accedió a su información y cuándo. Transparencia." width={1920} height={1200} sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 270px" /></div>
               </div>
             </div>
             <div className="reveal" style={{ transitionDelay: ".2s" }}>
               <div className="compliance-box">
-                <div className="compliance-title">Estándares y normativas cubiertas</div>
+                <div className="compliance-title">Estándares y marco normativo</div>
                 <div className="ci-items">
                   {[
                     { text: "KYC — Know Your Customer", tag: "Banca" },
                     { text: "AML — Prevención lavado de activos", tag: "Regulatorio" },
                     { text: "W3C Verifiable Credentials", tag: "Internacional" },
-                    { text: "Ley 21.096 — Protección de Datos", tag: "Chile" },
+                    { text: "Ley 21.719 — Protección de Datos", tag: "Chile" },
                     { text: "Ley Fintech", tag: "Financiero" },
-                    { text: "ISO 27001 aligned", tag: "Seguridad" },
+                    
                   ].map((item) => (
                     <div className="ci-item" key={item.text}>
                       <div className="ci-check">✓</div>

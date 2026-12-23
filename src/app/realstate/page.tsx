@@ -299,7 +299,7 @@ export default function RealStatePage() {
               <div className="proof-divider"></div>
               <div className="proof-item"><strong>0</strong>documentos en papel</div>
               <div className="proof-divider"></div>
-              <div className="proof-item"><strong>0</strong>posibilidad de fraude documental</div>
+              <div className="proof-item"><strong>✓</strong>detecta alteraciones</div>
             </div>
           </div>
           <div className="hero-right">
@@ -337,7 +337,7 @@ export default function RealStatePage() {
                   <div className="flow-icon fi-4">✅</div>
                   <div style={{ flex: 1 }}>
                     <div className="flow-title">Su empresa recibe perfil verificado al instante</div>
-                    <div className="flow-sub">Respaldado por el empleador — imposible de falsificar</div>
+                    <div className="flow-sub">Respaldado por el empleador: toda alteración se detecta</div>
                   </div>
                   <div className="flow-check">✓</div>
                 </div>
@@ -441,7 +441,7 @@ export default function RealStatePage() {
                 <div className="prob-quote">
                   &quot;No necesitamos más documentos — necesitamos saber que
                   los documentos que recibimos son <span>reales.</span>
-                  Eso es exactamente lo que Veris garantiza.&quot;
+                  Eso es exactamente lo que Veris comprueba.&quot;
                 </div>
                 <p style={{ fontSize: ".82rem", color: "var(--muted)", lineHeight: 1.65 }}>
                   Veris no reemplaza el proceso de postulación. Lo hace más rápido,
@@ -453,8 +453,8 @@ export default function RealStatePage() {
                     <div className="pd-label">para verificar solvencia con Veris</div>
                   </div>
                   <div className="pd-item">
-                    <div className="pd-num">48h</div>
-                    <div className="pd-label">tiempo promedio de validación manual en Chile</div>
+                    <div className="pd-num">Horas o días</div>
+                    <div className="pd-label">puede tardar una validación manual</div>
                   </div>
                   <div className="pd-item">
                     <div className="pd-num g">0</div>
@@ -462,7 +462,7 @@ export default function RealStatePage() {
                   </div>
                   <div className="pd-item">
                     <div className="pd-num">0</div>
-                    <div className="pd-label">posibilidad de documentos falsificados</div>
+                    <div className="pd-label">credenciales alteradas que pasen la verificación</div>
                   </div>
                 </div>
               </div>
@@ -594,15 +594,15 @@ export default function RealStatePage() {
               <div className="benefit-desc">
                 Los datos vienen directamente del empleador del postulante — no de un
                 documento que él mismo adjuntó. Cualquier alteración los invalida
-                automáticamente. Imposible de falsificar.
+                automáticamente.
               </div>
-              <div className="benefit-hl bh-g">Cero liquidaciones adulteradas posibles</div>
+              <div className="benefit-hl bh-g">Una credencial adulterada no pasa la verificación</div>
             </div>
             <div className="benefit-card bc-b reveal reveal-delay-2">
               <div className="benefit-icon bi-b">⚡</div>
               <div className="benefit-title">Verificación en segundos, no en días</div>
               <div className="benefit-desc">
-                Lo que hoy toma 48 horas de llamadas y revisiones manuales ocurre en
+                Lo que hoy puede tomar horas o días de llamadas y revisiones manuales ocurre en
                 menos de 2 segundos. Su equipo comercial solo trata con postulantes que
                 ya califican.
               </div>
@@ -616,7 +616,7 @@ export default function RealStatePage() {
                 Si su empresa ofrece verificación instantánea, tiene una ventaja real frente
                 a la competencia que sigue pidiendo carpetas.
               </div>
-              <div className="benefit-hl bh-m">Primera inmobiliaria sin papeles en Chile</div>
+              <div className="benefit-hl bh-m">Postulación sin papeles</div>
             </div>
             <div className="benefit-card bc-g reveal reveal-delay-1">
               <div className="benefit-icon bi-g">😊</div>
@@ -709,13 +709,12 @@ export default function RealStatePage() {
                 <em>El postulante protege lo que es suyo.</em>
               </h2>
               <p className="s-sub">
-                Veris no almacena los datos del postulante. La información viaja directamente
-                desde su app a su empresa — Veris solo verifica la autenticidad.
+                Veris comprueba lo que el postulante presenta y le entrega el resultado a su empresa, sin guardar los datos revelados.
               </p>
               <div style={{ display: "flex", flexDirection: "column", gap: ".9rem", marginTop: "2rem" }}>
                 {[
                   { icon: "📌", title: "Solo recibe lo que necesita", desc: "Si solo necesita saber si la renta supera tres veces el arriendo, el sistema responde eso — sin revelar el monto exacto ni datos innecesarios." },
-                  { icon: "🔒", title: "Información imposible de alterar", desc: "Los datos vienen firmados por el empleador del postulante. Cualquier alteración los invalida automáticamente — su empresa no necesita validar la autenticidad." },
+                  { icon: "🔒", title: "Toda alteración se detecta", desc: "Los datos vienen firmados por el empleador del postulante. Cualquier alteración los invalida automáticamente — su empresa no necesita revisar la autenticidad a mano." },
                   { icon: "📋", title: "Registro de cada verificación", desc: "Cada consulta queda registrada con fecha, hora y qué información se revisó — útil para auditorías internas y para demostrar que el proceso fue objetivo." },
                 ].map((item) => (
                   <div key={item.title} style={{ display: "flex", gap: "1rem", padding: "1.1rem 1.25rem", border: "1px solid var(--border)", borderRadius: "12px", background: "#fff", transition: "border-color .2s" }}>

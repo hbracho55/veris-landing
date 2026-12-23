@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useEffect } from "react";
 import DemoTrigger from "../_components/DemoTrigger";
 
@@ -302,13 +303,13 @@ export default function VerifiersPage() {
               </div>
               <div className="proof__divider" aria-hidden="true"></div>
               <div className="proof__item">
-                <strong>0%</strong>
-                fraude documental
+                <strong>✓</strong>
+                detecta alteraciones
               </div>
               <div className="proof__divider" aria-hidden="true"></div>
               <div className="proof__item">
-                <strong>$0</strong>
-                responsabilidad sobre datos
+                <strong>Solo</strong>
+                datos necesarios
               </div>
             </div>
           </div>
@@ -347,7 +348,7 @@ export default function VerifiersPage() {
                   <div className="flow-icon fi-green">✅</div>
                   <div className="flow-body">
                     <div className="flow-title">Datos validados — listo para decisión</div>
-                    <div className="flow-sub">Sin almacenar información del solicitante</div>
+                    <div className="flow-sub">Solo los campos que el solicitante compartió</div>
                   </div>
                   <div className="flow-check">✓</div>
                 </div>
@@ -362,8 +363,8 @@ export default function VerifiersPage() {
                   <div className="stat-lab">Verificable</div>
                 </div>
                 <div className="stat-col">
-                  <div className="stat-val">$0</div>
-                  <div className="stat-lab">Dato almacenado</div>
+                  <div className="stat-val">Solo</div>
+                  <div className="stat-lab">Lo necesario</div>
                 </div>
               </div>
             </div>
@@ -456,28 +457,27 @@ export default function VerifiersPage() {
                 </p>
                 <p className="problem__body">
                   Veris convierte el proceso de verificación en una consulta criptográfica directa
-                  a la fuente emisora — sin PDFs, sin llamadas, sin almacenar el dato del
-                  solicitante en tus sistemas.
+                  a la fuente emisora — sin PDFs, sin llamadas, sin acumular copias de documentos en tus sistemas.
                 </p>
                 <div className="problem__data">
                   <div className="pd">
-                    <div className="pd__num pd__num--m">+80%</div>
+                    <div className="pd__num pd__num--m">PDF</div>
                     <div className="pd__label">
-                      de solicitudes de crédito incluyen algún documento manipulado
+                      se puede alterar sin que se note a simple vista
                     </div>
                   </div>
                   <div className="pd">
-                    <div className="pd__num">48h</div>
-                    <div className="pd__label">tiempo promedio de verificación manual hoy</div>
+                    <div className="pd__num">Horas o días</div>
+                    <div className="pd__label">puede tardar una verificación manual</div>
                   </div>
                   <div className="pd">
                     <div className="pd__num pd__num--m">&lt;2s</div>
                     <div className="pd__label">validación con credencial verificable Veris</div>
                   </div>
                   <div className="pd">
-                    <div className="pd__num">$0</div>
+                    <div className="pd__num">Menos</div>
                     <div className="pd__label">
-                      datos de terceros almacenados en tu infraestructura
+                      datos de terceros en tu infraestructura
                     </div>
                   </div>
                 </div>
@@ -588,7 +588,7 @@ export default function VerifiersPage() {
                 <div className="compare-item compare-item--old">
                   <span className="compare-icon compare-icon--old">✕</span>
                   <span>
-                    Tiempo total: <strong>24 a 72 horas</strong>. Riesgo de fraude:{" "}
+                    Tiempo total: <strong>horas o días</strong>. Riesgo de fraude:{" "}
                     <strong>no determinable</strong>.
                   </span>
                 </div>
@@ -625,15 +625,14 @@ export default function VerifiersPage() {
                 <div className="compare-item compare-item--new">
                   <span className="compare-icon compare-icon--new">✓</span>
                   <span>
-                    <strong>Cero almacenamiento</strong> de datos personales del solicitante. Cero responsabilidad de datos 
-                     por diseño.
+                    Recibes <strong>solo los campos que necesitas</strong>, no el documento completo. Menos datos de terceros que proteger.
                   </span>
                 </div>
                 <div className="compare-item compare-item--new">
                   <span className="compare-icon compare-icon--new">✓</span>
                   <span>
-                    Tiempo total: <strong>&lt; 2 segundos</strong>. Riesgo de fraude documental:{" "}
-                    <strong>técnicamente cero</strong>.
+                    Tiempo total: <strong>&lt; 2 segundos</strong>. Una credencial alterada{" "}
+                    <strong>no pasa la verificación</strong>.
                   </span>
                 </div>
               </div>
@@ -662,24 +661,22 @@ export default function VerifiersPage() {
               <div className="benefit-icon bi--m">⚡</div>
               <h3 className="benefit-title">Decisiones en segundos, no días</h3>
               <p className="benefit-desc">
-                Reduce el ciclo de aprobación de crédito, póliza o arriendo de 24–72 horas a menos
-                de 2 segundos. Mejora directa en conversión y experiencia del cliente.
+                Reduce el ciclo de aprobación de crédito, póliza o arriendo de horas o días a segundos en la parte documental. Mejora directa en conversión y experiencia del cliente.
               </p>
             </div>
             <div className="benefit-card bc--b reveal rd2">
               <div className="benefit-icon bi--b">🛑</div>
-              <h3 className="benefit-title">Fraude documental cero</h3>
+              <h3 className="benefit-title">Toda alteración se detecta</h3>
               <p className="benefit-desc">
                 La credencial verificable no puede editarse sin invalidar su firma criptográfica.
-                El vector de fraude más común en tu operación deja de existir.
+                Un documento adulterado no pasa la verificación, aunque a simple vista parezca real.
               </p>
             </div>
             <div className="benefit-card bc--g reveal rd3">
               <div className="benefit-icon bi--g">🗂️</div>
-              <h3 className="benefit-title">Cero responsabilidad de datos</h3>
+              <h3 className="benefit-title">Menos datos que proteger</h3>
               <p className="benefit-desc">
-                No almacenas datos personales del solicitante. Reduces tu superficie de exposición
-                ante brechas de datos y simplificas tus auditorías de compliance.
+                Recibes solo los campos que necesitas, en vez de copias de documentos completos. Sigues siendo responsable de lo que guardes, pero hay menos que una brecha pueda exponer.
               </p>
             </div>
             <div className="benefit-card bc--m reveal rd1">
@@ -706,6 +703,17 @@ export default function VerifiersPage() {
                 PDFs — se convierte en un diferenciador de adquisición.
               </p>
             </div>
+            <div className="benefit-card bc--b reveal rd1" style={{ gridColumn: "1 / -1" }}>
+              <div className="benefit-icon bi--b">🔗</div>
+              <h3 className="benefit-title">Nuevo: pide el dato directo a quien lo tiene</h3>
+              <p className="benefit-desc">
+                ¿El solicitante no tiene una credencial? Pídele permiso para consultar a su empleador, su
+                universidad o su aseguradora. Aprueba desde su wallet, campo por campo, y recibes el dato
+                actual, firmado por quien lo entrega y cifrado para ti. El permiso tiene plazo y la persona
+                lo puede retirar.
+              </p>
+              <Link href="/docs/datos-con-permiso" style={{ display: "inline-block", marginTop: "1rem", fontSize: ".9rem", fontWeight: 600, color: "var(--blue)" }}>Leer la guía técnica →</Link>
+            </div>
           </div>
         </div>
       </section>
@@ -730,8 +738,7 @@ export default function VerifiersPage() {
                   <div>
                     <div className="int-title">API REST de verificación</div>
                     <div className="int-sub">
-                      Respuesta en menos de 2 segundos, con SDKs para los lenguajes más usados en
-                      banca y seguros.
+                      Respuesta en menos de 2 segundos, desde cualquier lenguaje que haga peticiones HTTP.
                     </div>
                   </div>
                 </div>

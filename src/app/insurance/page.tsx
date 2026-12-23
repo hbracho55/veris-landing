@@ -300,7 +300,7 @@ export default function InsurancePage() {
               <div className="proof-divider"></div>
               <div className="proof-item"><strong>0</strong>documentos en papel</div>
               <div className="proof-divider"></div>
-              <div className="proof-item"><strong>0</strong>posibilidad de datos falsificados</div>
+              <div className="proof-item"><strong>✓</strong>detecta alteraciones</div>
             </div>
           </div>
           <div className="hero-right">
@@ -443,12 +443,12 @@ export default function InsurancePage() {
                 <div className="prob-quote">
                   &quot;La aseguradora no necesita más declaraciones — necesita saber que
                   la información que recibe es <span>real y verificada.</span> Eso es
-                  exactamente lo que Veris garantiza.&quot;
+                  exactamente lo que Veris comprueba.&quot;
                 </div>
                 <p style={{ fontSize: ".82rem", color: "var(--muted)", lineHeight: 1.65 }}>
                   Con Veris, el perfil de riesgo del asegurado viene respaldado por la
                   institución que emitió los datos — no por lo que el cliente escribió
-                  en el formulario. Imposible de falsificar.
+                  en el formulario. Cualquier alteración se detecta.
                 </p>
                 <div className="prob-data">
                   <div className="pd-item">
@@ -456,8 +456,8 @@ export default function InsurancePage() {
                     <div className="pd-label">para verificar el perfil completo del asegurado</div>
                   </div>
                   <div className="pd-item">
-                    <div className="pd-num">48h</div>
-                    <div className="pd-label">tiempo promedio de validación manual en Chile</div>
+                    <div className="pd-num">Horas o días</div>
+                    <div className="pd-label">puede tardar una validación manual</div>
                   </div>
                   <div className="pd-item">
                     <div className="pd-num r">0</div>
@@ -465,7 +465,7 @@ export default function InsurancePage() {
                   </div>
                   <div className="pd-item">
                     <div className="pd-num">0</div>
-                    <div className="pd-label">posibilidad de datos falsificados</div>
+                    <div className="pd-label">credenciales alteradas que pasen la verificación</div>
                   </div>
                 </div>
               </div>
@@ -502,7 +502,7 @@ export default function InsurancePage() {
             <div className="sol-step reveal reveal-delay-3">
               <div className="step-num sn-3">3</div>
               <h3>La aseguradora recibe el perfil</h3>
-              <p>Ingresos, empleo, historial — respaldados por la institución emisora. Imposible de falsificar.</p>
+              <p>Ingresos, empleo, historial — respaldados por la institución emisora. Toda alteración se detecta.</p>
             </div>
             <div className="sol-step reveal reveal-delay-4">
               <div className="step-num sn-4">4</div>
@@ -595,7 +595,7 @@ export default function InsurancePage() {
               <div className="benefit-title">Perfil de riesgo real desde el primer día</div>
               <div className="benefit-desc">
                 Los datos vienen respaldados por la institución que los emitió — no por lo
-                que el cliente escribió. Imposible de falsificar. La prima se fija sobre
+                que el cliente escribió. La prima se fija sobre
                 información verificada, no declarada.
               </div>
               <div className="benefit-hl bh-r">Fraude eliminado en el origen</div>
@@ -665,8 +665,7 @@ export default function InsurancePage() {
                 <em style={{ color: "var(--magenta-s)" }}>El cliente protege lo que es suyo.</em>
               </h2>
               <p className="s-sub s-sub-white">
-                Veris no almacena los datos del asegurado. La información viaja directamente
-                desde su app a la aseguradora — Veris solo verifica la autenticidad.
+                Veris comprueba lo que el asegurado presenta y le entrega el resultado a la aseguradora, sin guardar los datos revelados.
               </p>
               <div className="sec-pillars">
                 <div className="pillar">
@@ -680,7 +679,7 @@ export default function InsurancePage() {
                 </div>
                 <div className="pillar">
                   <div className="pillar-ico">🔒</div>
-                  <div className="pillar-name">Imposible de alterar</div>
+                  <div className="pillar-name">Toda alteración se detecta</div>
                   <div className="pillar-desc">
                     Cada credencial está firmada por la institución emisora.
                     Cualquier alteración la invalida automáticamente.
@@ -709,15 +708,15 @@ export default function InsurancePage() {
             </div>
             <div className="reveal" style={{ transitionDelay: ".2s" }}>
               <div className="compliance-box">
-                <div className="compliance-title">Estándares y normativas cubiertas</div>
+                <div className="compliance-title">Estándares y marco normativo</div>
                 <div className="ci-items">
                   {[
                     { text: "CMF — Comisión para el Mercado Financiero", tag: "Chile" },
-                    { text: "Ley 21.096 — Protección de Datos", tag: "Chile" },
+                    { text: "Ley 21.719 — Protección de Datos", tag: "Chile" },
                     { text: "W3C Verifiable Credentials", tag: "Internacional" },
                     { text: "Anti-fraude en siniestros", tag: "Seguros" },
                     { text: "KYC — Verificación de asegurados", tag: "Regulatorio" },
-                    { text: "ISO 27001 aligned", tag: "Seguridad" },
+                    
                   ].map((item) => (
                     <div className="ci-item" key={item.text}>
                       <div className="ci-check">✓</div>

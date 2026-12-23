@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import DemoTrigger from "../_components/DemoTrigger";
 
 const pageStyles = `
 @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap');
@@ -181,7 +182,7 @@ a{text-decoration:none}img,svg{display:block;max-width:100%}
 .faq-arr{width:24px;height:24px;border-radius:50%;background:var(--blue-pale);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:.72rem;flex-shrink:0;transition:transform .25s,background .2s}
 .faq-open .faq-arr{transform:rotate(180deg);background:var(--magenta-pale);color:var(--magenta)}
 .faq-a{overflow:hidden;transition:max-height .32s ease;font-size:.84rem;color:var(--muted);line-height:1.72;padding:0 1.4rem;max-height:0}
-.faq-open .faq-a{max-height:220px;padding:0 1.4rem 1.1rem}
+.faq-open .faq-a{max-height:420px;padding:0 1.4rem 1.1rem}
 
 /* CTA */
 .cta-s{background:var(--navy-deep);position:relative;overflow:hidden;padding:clamp(5.5rem,12vw,10rem) 0}
@@ -264,11 +265,13 @@ const CREDS = [
 
 const FAQS = [
   { q: "¿Veris es gratis para mí?", a: "Sí, completamente gratuita para personas. Sin costo, sin suscripción y sin publicidad. Las empresas, hospitales y universidades que verifican tus credenciales pagan por el servicio — tú no." },
-  { q: "¿Mis documentos de salud son realmente privados?", a: "Absolutamente. Tus credenciales de salud no están almacenadas en ningún servidor de Veris. Existen sólo en tu dispositivo. Nadie puede acceder a ellas sin que tú lo autorices. Ni Veris. Ni la clínica que las emitió." },
-  { q: "¿Qué pasa si la institución que necesito no usa Veris todavía?", a: "Puedes invitarlos desde la app con un clic. Mientras tanto Veris funciona con todas las instituciones ya integradas. La red crece constantemente y tu Wallet ya guarda lo que tienes — cuando la institución se sume, podrán verificarte al instante." },
-  { q: "¿Pueden falsificar mis credenciales?", a: "No. Cada credencial lleva una firma criptográfica vinculada a quien la emitió. Cualquier modificación invalida esa firma automáticamente. El verificador lo detecta en el instante. Es técnicamente imposible alterar una credencial Veris." },
-  { q: "¿Qué pasa si pierdo el teléfono?", a: "Nadie puede usar tu Veris Wallet sin tu autenticación biométrica. Puedes recuperar el acceso a tu cuenta Veris desde otro teléfono, tus credenciales las continuarás recibiendo como antes." },
-  { q: "¿Puedo compartir solo una parte de mi información?", a: "Sí, y eso es exactamente el punto. Tú eliges qué credencial compartir, con quién y para qué. La farmacia no ve tu sueldo. El banco no ve tu historial médico. Control total, siempre." },
+  { q: "¿Mis documentos de salud son realmente privados?", a: "Tus credenciales de salud se guardan en tu teléfono, no en los servidores de Veris, y tú decides a quién se las muestras. La clínica que las emitió conserva su propia ficha, como siempre. Si autorizas a una institución de salud a pedirle datos a otra, esos datos pasan por Veris para llegar a destino, y solo los que aprobaste." },
+  { q: "¿Qué pasa si la institución que necesito no usa Veris todavía?", a: "Por ahora tendrás que hacer ese trámite como siempre. Veris está en etapa de pilotos y solo funciona con las instituciones que se integran. Si quieres que una se sume, cuéntanos cuál." },
+  { q: "¿Pueden falsificar mis credenciales?", a: "Pueden intentarlo, pero se nota. Cada credencial lleva una firma criptográfica vinculada a quien la emitió. Cualquier modificación invalida esa firma automáticamente. El verificador lo detecta en el instante. Por eso una credencial alterada no pasa la verificación." },
+  { q: "¿Qué pasa si pierdo el teléfono?", a: "Nadie puede usar tu Veris Wallet sin tu autenticación biométrica. Para recuperar tu cuenta en otro teléfono necesitas tu frase de recuperación de 12 palabras: anótala en papel y guárdala en un lugar seguro, porque Veris no tiene una copia." },
+  { q: "¿Puedo compartir solo una parte de mi información?", a: "Sí, y eso es exactamente el punto. Tú eliges qué compartir, con quién y para qué, campo por campo. Puedes mostrar tu empleador y no tu cargo, por ejemplo." },
+  { q: "¿Una institución puede pedirle mis datos a otra?", a: "Solo si tú lo apruebas. Te llega una solicitud a la wallet con quién pide, a quién, qué datos, para qué y por cuántos días. Eliges qué campos compartes y tu aprobación queda firmada. Después ves cada consulta y puedes retirar el permiso cuando quieras." },
+  { q: "¿Puedo borrar mi cuenta?", a: "Sí, desde la configuración de la app. Se borran tus datos de la cuenta, tus credenciales quedan revocadas y tus permisos, retirados. No se puede deshacer. Las instituciones conservan los datos que ya recibieron, y Veris guarda un registro de actividad sin tu nombre ni tu RUT." },
 ];
 
 export default function UsersPage() {
@@ -311,18 +314,18 @@ export default function UsersPage() {
             <p className="hero__sub">
               Tus datos —laborales, académicos, de salud o de identidad— te pertenecen. Veris los
               convierte en credenciales digitales que{" "}
-              <strong>ningún tercero puede falsificar</strong> y que tú compartes con quien
+              <strong>nadie puede alterar sin que se note</strong> y que tú compartes con quien
               quieras, cuando quieras, en segundos.
             </p>
             <div className="hero__btns">
-              <a href="#descargar" className="btn-main">Descargar gratis →</a>
+              <a href="#como-funciona" className="btn-main">Ver cómo funciona →</a>
               <a href="#usos" className="btn-soft">Ver para qué sirve</a>
             </div>
             <div className="hero__trust">
               <div className="trust-chip"><div className="trust-chip__ico">✓</div>Gratuito para personas</div>
-              <div className="trust-chip"><div className="trust-chip__ico">✓</div>Sin almacenar tus datos</div>
+              <div className="trust-chip"><div className="trust-chip__ico">✓</div>Credenciales en tu teléfono</div>
               <div className="trust-chip"><div className="trust-chip__ico">✓</div>Tú decides quién ve qué</div>
-              <div className="trust-chip"><div className="trust-chip__ico">✓</div>100% verificable</div>
+              <div className="trust-chip"><div className="trust-chip__ico">✓</div>Verificable en segundos</div>
             </div>
           </div>
 
@@ -474,13 +477,13 @@ export default function UsersPage() {
               <span className="sec-tag sec-tag--blue">Cómo funciona</span>
               <h2 className="big-title">Tan simple como<br /><em>mostrar el teléfono.</em></h2>
               <p className="lead" style={{ maxWidth: "400px", marginBottom: 0 }}>
-                No necesitas entender criptografía. Solo descarga la app y tus credenciales están
-                ahí, listas para usar cuando las necesites.
+                No necesitas entender criptografía. Tus credenciales están en la app,
+                listas para usar cuando las necesites.
               </p>
               <div className="steps-list">
-                <div className="step r r1"><div className="step__num sn-1">1</div><div><h4>Descargas la app, gratis</h4><p>Disponible para iPhone y Android. Creas tu cuenta en menos de 2 minutos. Sin tarjeta, sin suscripción.</p></div></div>
+                <div className="step r r1"><div className="step__num sn-1">1</div><div><h4>Descargas la app, gratis</h4><p>Muy pronto para iPhone y Android. Sin tarjeta, sin suscripción.</p></div></div>
                 <div className="step r r2"><div className="step__num sn-2">2</div><div><h4>Tus credenciales llegan automáticamente</h4><p>Cuando tu empleador, universidad, médico o institución emite algo en Veris, aparece en tu Wallet al instante.</p></div></div>
-                <div className="step r r3"><div className="step__num sn-3">3</div><div><h4>Compartes solo lo que necesitas</h4><p>La farmacia no ve tu sueldo. El banco no ve tu historial médico. Tú controlas qué compartir y con quién.</p></div></div>
+                <div className="step r r3"><div className="step__num sn-3">3</div><div><h4>Compartes solo lo que necesitas</h4><p>La farmacia no ve tu sueldo. El banco no ve tu historial médico. Eliges campo por campo qué compartir y con quién.</p></div></div>
                 <div className="step r r4"><div className="step__num sn-4">4</div><div><h4>La institución verifica en segundos</h4><p>Sin llamadas. Sin esperas. La contraparte obtiene confirmación criptográfica de que el dato es real y actual.</p></div></div>
               </div>
             </div>
@@ -516,14 +519,15 @@ export default function UsersPage() {
               <span className="sec-tag sec-tag--magenta">Tu privacidad, primero</span>
               <h2 className="big-title big-title--white">Tus datos son tuyos.<br /><em>No nuestros.</em></h2>
               <p className="lead lead--white">
-                Veris fue diseñada desde el principio para que jamás acumulemos tu información.
-                Lo que guardas en tu Wallet vive en tu dispositivo — no en nuestros servidores.
+                Tus credenciales viven en tu teléfono, no en nuestros servidores. Y cuando una institución
+                le pide tus datos a otra, nada sale sin tu firma.
               </p>
               <div className="priv-cards">
-                <div className="pc r r1"><div className="pc__ico pi-m">🔐</div><div><h4>Solo tú decides quién ve qué</h4><p>Cada acceso requiere tu autorización explícita, para esa institución y ese propósito. No hay acceso permanente.</p></div></div>
-                <div className="pc r r2"><div className="pc__ico pi-g">🗂️</div><div><h4>No almacenamos tus datos</h4><p>Tus credenciales existen solo en tu Wallet y en la firma criptográfica de quien las emitió. Veris no guarda nada.</p></div></div>
-                <div className="pc r r3"><div className="pc__ico pi-b">🚫</div><div><h4>Revocas el acceso cuando quieras</h4><p>¿Cambiaste de idea? Con un toque dejas de compartir. Quien la tenía deja de poder verla de inmediato.</p></div></div>
-                <div className="pc r r4"><div className="pc__ico pi-v">📋</div><div><h4>Ves quién accedió y cuándo</h4><p>Historial completo de todos los accesos a tu información. Transparencia total, sin sorpresas.</p></div></div>
+                <div className="pc r r1"><div className="pc__ico pi-m">🔐</div><div><h4>Solo tú decides quién ve qué</h4><p>Apruebas campo por campo, para esa institución, ese propósito y un plazo. Tu aprobación queda firmada con tu clave.</p></div></div>
+                <div className="pc r r2"><div className="pc__ico pi-g">🗂️</div><div><h4>Guardamos lo mínimo</h4><p>Veris guarda los datos de tu cuenta, como nombre, correo y RUT, y un registro de actividad. No guarda el contenido de tus credenciales.</p></div></div>
+                <div className="pc r r3"><div className="pc__ico pi-b">🚫</div><div><h4>Retiras el permiso cuando quieras</h4><p>¿Cambiaste de idea? La institución deja de recibir datos desde la consulta siguiente. Lo que ya recibió se queda con ella.</p></div></div>
+                <div className="pc r r4"><div className="pc__ico pi-v">📋</div><div><h4>Ves quién consultó y cuándo</h4><p>En cada permiso que diste ves las consultas: la fecha y los campos que pidieron.</p></div></div>
+                <div className="pc r r1"><div className="pc__ico pi-m">🗑️</div><div><h4>Borras tu cuenta desde la app</h4><p>Tus credenciales quedan revocadas y tus permisos, retirados. No necesitas escribirle a nadie.</p></div></div>
               </div>
             </div>
             <div className="r r2">
@@ -534,7 +538,7 @@ export default function UsersPage() {
                   <div className="right"><div className="right__chk">✓</div><div><h5>Consentimiento explícito</h5><p>Nadie accede a tu información sin que tú lo autorices, en ese momento preciso, para ese uso específico.</p></div></div>
                   <div className="right"><div className="right__chk">✓</div><div><h5>Derecho a revocar</h5><p>Retiras el acceso cuando quieras, sin pedir permiso a nadie, directamente desde tu app.</p></div></div>
                   <div className="right"><div className="right__chk">✓</div><div><h5>Minimización de datos</h5><p>El empleador ve tu título académico; la farmacia ve tu receta. Nada más que lo necesario para cada situación.</p></div></div>
-                  <div className="right"><div className="right__chk">✓</div><div><h5>Amparo Ley 21.096</h5><p>Veris cumple con la Ley de Protección de Datos de Chile. Tus derechos como titular están garantizados por ley.</p></div></div>
+                  <div className="right"><div className="right__chk">✓</div><div><h5>Ley 21.719</h5><p>La nueva Ley de Protección de Datos Personales de Chile rige desde el 15 de octubre de 2027. Refuerza tu derecho a acceder a tus datos, corregirlos, borrarlos y llevarlos contigo.</p></div></div>
                 </div>
               </div>
             </div>
@@ -571,17 +575,15 @@ export default function UsersPage() {
         <div className="cta-s__inner r">
           <div className="cta-s__eyebrow">
             <span style={{ width: "5px", height: "5px", background: "rgba(192,56,138,.85)", borderRadius: "50%", display: "inline-block" }}></span>
-            Descarga gratuita
+            Muy pronto
           </div>
           <h2>Tu identidad digital,<br /><em>siempre en tu bolsillo.</em></h2>
           <p>
-            Millones de trámites que antes tomaban días ahora se resuelven en segundos. Descarga
-            Veris — gratis, sin publicidad, sin vender tus datos — y lleva tus credenciales
-            contigo desde hoy.
+            Estamos preparando la llegada de Veris a App Store y Google Play. Será gratis, sin
+            publicidad y sin vender tus datos. Si quieres probarla antes, escríbenos.
           </p>
           <div className="cta-s__btns">
-            <a href="#" className="btn-main" style={{ fontSize: "1rem", padding: ".9rem 2.1rem" }}>⬇ Descargar para iPhone</a>
-            <a href="#" className="btn-soft" style={{ fontSize: "1rem", padding: ".9rem 2.1rem" }}>⬇ Descargar para Android</a>
+            <DemoTrigger className="btn-main" style={{ fontSize: "1rem", padding: ".9rem 2.1rem", border: "none", cursor: "pointer" }}>Quiero probarla →</DemoTrigger>
           </div>
           <div className="cta-s__reassure">
             <span>100% gratuita</span>

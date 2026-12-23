@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import DataPermission from "./_components/DataPermission";
 import DemoTrigger from "./_components/DemoTrigger";
 import LiveVerify from "./_components/LiveVerify";
 import ScrollReveal from "./_components/ScrollReveal";
@@ -35,7 +36,7 @@ export default function Home() {
           <div className={s.heroCopy}>
             <div className={s.eyebrow}><span /> Verificación de documentos</div>
             <h1>Deja de revisar documentos manualmente.<br /><em>Verifícalos en segundos.</em></h1>
-            <p>Un PDF se puede modificar sin que se note, y revisarlo a mano no basta para detectarlo. Con Veris, quien emite el documento lo firma como credencial digital, y tú lo verificas desde el origen en segundos, sin almacenar datos sensibles.</p>
+            <p>Un PDF se puede modificar sin que se note, y revisarlo a mano no basta para detectarlo. Con Veris, quien emite el documento lo firma como credencial digital, y tú lo verificas desde el origen en segundos, sin acumular copias.</p>
             <div className={s.actions}>
               <DemoTrigger className={s.primary}>Conoce Veris <span aria-hidden="true">↗</span></DemoTrigger>
               <a className={s.secondary} href="#verificar">Pruébalo en vivo <span aria-hidden="true">→</span></a>
@@ -117,6 +118,8 @@ export default function Home() {
         <div className={s.videoRow} data-reveal=""><div><span className={s.tag}>VERIS EN ACCIÓN</span><h3>La confianza, de principio a fin.</h3><p>Descubre cómo se conectan emisores, personas y verificadores.</p></div><div className={s.video}><VideoFacade videoId="1b3VEPeidkk" titulo="Veris — cómo funciona" /></div></div>
       </section>
 
+      <DataPermission />
+
       <section className={`${s.section} ${s.ecosystem}`} id="ecosistema"><div data-reveal=""><span className={s.tag}>UN ECOSISTEMA. CONFIANZA COMPARTIDA.</span><h2>Cada parte conecta.<br /><em>Todos avanzan.</em></h2></div><div className={s.roles}>{[
         ["▥", "Para organizaciones", "Emite", "Dale a cada credencial el respaldo de tu institución.", "/issuers", "Conocer emisión", "/images/ecosistema-emite-v2.webp"],
         ["◈", "Para quienes deciden", "Verifica", "Comprueba la información que necesitas para dar el siguiente paso.", "/verifiers", "Conocer verificación", "/images/ecosistema-verifica.webp"],
@@ -125,7 +128,7 @@ export default function Home() {
         ? <Link className={`${s.role} ${s.roleImage}`} href={href} key={href} data-reveal="" style={d(i)}><Image src={img} alt={`${label}: ${title}. ${desc}`} width={1920} height={1080} sizes="(max-width: 760px) 100vw, 400px" /><span className={s.roleCta}>{cta} →</span></Link>
         : <Link className={s.role} href={href} key={href}><span className={s.roleIcon} aria-hidden="true">{icon}</span><span className={s.roleLabel}>{label}</span><h3>{title}<span aria-hidden="true">↗</span></h3><p>{desc}</p><span className={s.roleCta}>{cta} →</span></Link>)}</div></section>
 
-      <section className={s.security} id="seguridad"><div className={s.securityInner}><div className={s.securityMedia} data-reveal=""><Image src="/images/seguridad.webp" alt="Credencial digital con un candado que representa la privacidad por diseño y un sello de verificación que representa la integridad verificable" width={1920} height={1080} sizes="(max-width: 760px) 100vw, 545px" /></div><div data-reveal="" style={d(1)}><span className={s.tag}>LA CONFIANZA ESTÁ EN EL DISEÑO</span><h2>La información es tuya.<br /><em>El control también.</em></h2><p>Comparte evidencia verificable y revela solo lo necesario. La criptografía permite comprobar los datos sin depender de la apariencia de un documento.</p><ul><li>Credenciales con firma digital del emisor</li><li>Divulgación selectiva de información</li><li>Estándares abiertos e interoperabilidad</li></ul><Link href="/docs">Explora la documentación <span aria-hidden="true">↗</span></Link></div></div></section>
+      <section className={s.security} id="seguridad"><div className={s.securityInner}><div className={s.securityMedia} data-reveal=""><Image src="/images/seguridad.webp" alt="Credencial digital con un candado que representa la privacidad por diseño y un sello de verificación que representa la integridad verificable" width={1920} height={1080} sizes="(max-width: 760px) 100vw, 545px" /></div><div data-reveal="" style={d(1)}><span className={s.tag}>LA CONFIANZA ESTÁ EN EL DISEÑO</span><h2>La información es tuya.<br /><em>El control también.</em></h2><p>Comparte evidencia verificable y revela solo lo necesario. La criptografía permite comprobar los datos sin depender de la apariencia de un documento.</p><ul><li>Credenciales con firma digital del emisor</li><li>La persona elige campo por campo qué comparte</li><li>Cada permiso va firmado, tiene plazo y se puede retirar</li><li>Historial de quién consultó qué y cuándo</li><li>Estándares abiertos e interoperabilidad</li></ul><Link href="/docs">Explora la documentación <span aria-hidden="true">↗</span></Link></div></div></section>
 
       <section className={s.section} id="sectores"><div className={s.sectionIntro} data-reveal=""><div><span className={s.tag}>CONFIANZA QUE SE ADAPTA A TU INDUSTRIA</span><h2>El mismo desafío.<br /><em>Nuevas soluciones.</em></h2></div><p>Donde hay información que validar, hay una mejor forma de avanzar. Encuentra el punto de partida para tu organización.</p></div><div className={s.industries}>{industries.map((i, n) => <Link className={s.industry} href={i.href} key={i.n} data-reveal="" style={d(n % 3)}><Image src={i.img} alt={i.alt} width={1920} height={1080} sizes="(max-width: 760px) 100vw, (max-width: 1050px) 50vw, 380px" /></Link>)}</div></section>
 

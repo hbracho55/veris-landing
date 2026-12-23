@@ -14,7 +14,7 @@ const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variab
 export const metadata: Metadata = {
   title: "Veris · Digital Trust Infrastructure",
   description:
-    "Verifica datos. No documentos. Veris reemplaza el PDF por evidencia criptográfica — verificable en segundos, sin almacenar datos sensibles.",
+    "Verifica datos. No documentos. Veris reemplaza el PDF por evidencia criptográfica — verificable en segundos.",
   icons: {
     icon: "/favicon.ico",
     shortcut: "/favicon.ico",

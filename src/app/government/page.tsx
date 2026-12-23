@@ -296,7 +296,7 @@ export default function GovernmentPage() {
               <div className="proof-divider"></div>
               <div className="proof-item"><strong>0</strong>documentos en papel requeridos</div>
               <div className="proof-divider"></div>
-              <div className="proof-item"><strong>0</strong>posibilidad de acreditaciones falsificadas</div>
+              <div className="proof-item"><strong>✓</strong>detecta alteraciones</div>
             </div>
           </div>
           <div className="hero-right">
@@ -459,7 +459,7 @@ export default function GovernmentPage() {
                   </div>
                   <div className="pd-item">
                     <div className="pd-num v">0</div>
-                    <div className="pd-label">posibilidad de acreditaciones falsificadas</div>
+                    <div className="pd-label">acreditaciones alteradas que pasen la verificación</div>
                   </div>
                   <div className="pd-item">
                     <div className="pd-num">↓</div>
@@ -592,13 +592,13 @@ export default function GovernmentPage() {
           <div className="benefits-grid">
             <div className="benefit-card bc-v reveal reveal-delay-1">
               <div className="benefit-icon bi-v">🛡️</div>
-              <div className="benefit-title">Fraude en beneficios eliminado</div>
+              <div className="benefit-title">Menos fraude en beneficios</div>
               <div className="benefit-desc">
                 Solo quienes realmente cumplen las condiciones pueden acceder al beneficio —
-                de forma automática, sin revisión manual y sin posibilidad de suplantación.
+                de forma automática y sin revisión manual. Quien presenta la acreditación demuestra que es su titular.
                 Los recursos llegan a quienes los necesitan.
               </div>
-              <div className="benefit-hl bh-v">Verificación automática e imposible de falsificar</div>
+              <div className="benefit-hl bh-v">Verificación automática que detecta cualquier alteración</div>
             </div>
             <div className="benefit-card bc-g reveal reveal-delay-2">
               <div className="benefit-icon bi-g">💸</div>
@@ -665,8 +665,7 @@ export default function GovernmentPage() {
                 <em style={{ color: "var(--magenta-s)" }}>El ciudadano controla su información.</em>
               </h2>
               <p className="s-sub s-sub-white">
-                Veris no almacena datos personales de los ciudadanos. Los documentos viven
-                en el teléfono de cada persona — Veris solo verifica la autenticidad cuando
+                Las credenciales viven en el teléfono de cada persona y Veris no guarda su contenido — Veris solo verifica la autenticidad cuando
                 se presentan.
               </p>
               <div className="sec-pillars">
@@ -686,7 +685,7 @@ export default function GovernmentPage() {
                     Si una acreditación debe invalidarse — por cambio de condición
                     o decisión administrativa — se revoca de inmediato en todo el sistema.
                   </div>
-                  <span className="pillar-badge pb-green">Vigencia garantizada</span>
+                  <span className="pillar-badge pb-green">Vigencia comprobada</span>
                 </div>
                 <div className="pillar">
                   <div className="pillar-ico">📋</div>
@@ -710,14 +709,14 @@ export default function GovernmentPage() {
             </div>
             <div className="reveal" style={{ transitionDelay: ".2s" }}>
               <div className="compliance-box">
-                <div className="compliance-title">Estándares y normativas cubiertas</div>
+                <div className="compliance-title">Estándares y marco normativo</div>
                 <div className="ci-items">
                   {[
-                    { text: "Ley 21.096 — Protección de Datos Personales", tag: "Chile" },
+                    { text: "Ley 21.719 — Protección de Datos Personales", tag: "Chile" },
                     { text: "Ley 20.730 — Transparencia Pública", tag: "Chile" },
                     { text: "W3C Verifiable Credentials", tag: "Internacional" },
                     { text: "Agenda Digital 2030 — MINDES", tag: "Gobierno" },
-                    { text: "ISO 27001 aligned", tag: "Seguridad" },
+                    
                     { text: "Accesibilidad universal WCAG 2.1", tag: "Inclusión" },
                   ].map((item) => (
                     <div className="ci-item" key={item.text}>

@@ -40,6 +40,7 @@ export default function SiteNav() {
           <div className="nav-links">
             <Link href="/">Inicio</Link>
             <Link href="/#sectores">Industrias</Link>
+            <Link href="/#datos-con-permiso">Datos con permiso</Link>
             <Link href="/#ecosistema">Ecosistema</Link>
             <Link href="/#seguridad">Seguridad</Link>
             <Link href="/#casos">Casos de uso</Link>
@@ -66,6 +67,7 @@ export default function SiteNav() {
         <div className="nav-drawer-links">
           <Link href="/" onClick={handleLinkClick}>Inicio</Link>
           <Link href="/#sectores" onClick={handleLinkClick}>Industrias</Link>
+          <Link href="/#datos-con-permiso" onClick={handleLinkClick}>Datos con permiso</Link>
           <Link href="/#ecosistema" onClick={handleLinkClick}>Ecosistema</Link>
           <Link href="/#seguridad" onClick={handleLinkClick}>Seguridad</Link>
           <Link href="/#casos" onClick={handleLinkClick}>Casos de uso</Link>

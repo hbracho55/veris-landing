@@ -271,7 +271,7 @@ export default function EducationPage() {
             <div className="hero-proof">
               <div className="proof-item"><strong>&lt;2s</strong>para verificar un título o certificado</div>
               <div className="proof-divider"></div>
-              <div className="proof-item"><strong>0</strong>llamadas de verificación</div>
+              <div className="proof-item"><strong>Sin</strong>llamadas por cada título</div>
               <div className="proof-divider"></div>
               <div className="proof-item"><strong>💰</strong>royalty por cada verificación</div>
             </div>
@@ -311,7 +311,7 @@ export default function EducationPage() {
                   <div className="flow-icon fi-4">✅</div>
                   <div style={{ flex: 1 }}>
                     <div className="flow-title">La empresa verifica en menos de 2 segundos</div>
-                    <div className="flow-sub">Sin llamar a la secretaría. Auténtico e imposible de falsificar.</div>
+                    <div className="flow-sub">Sin llamar a la secretaría. Auténtico y sin alteraciones.</div>
                   </div>
                   <div className="flow-check">✓</div>
                 </div>
@@ -497,11 +497,11 @@ export default function EducationPage() {
           <div className="benefits-grid">
             <div className="benefit-card bc-v reveal reveal-delay-1">
               <div className="benefit-icon bi-v">🛡️</div>
-              <div className="benefit-title">Títulos imposibles de falsificar</div>
+              <div className="benefit-title">Títulos que revelan cualquier alteración</div>
               <div className="benefit-desc">
-                Cada título está firmado digitalmente por su institución. Cualquier alteración lo invalida de inmediato — nadie puede usar un título falso con su nombre.
+                Cada título está firmado digitalmente por su institución. Cualquier alteración lo invalida de inmediato — un título adulterado no pasa la verificación.
               </div>
-              <div className="benefit-hl bh-v">Protección de marca garantizada</div>
+              <div className="benefit-hl bh-v">Protección para su marca</div>
             </div>
             <div className="benefit-card bc-m reveal reveal-delay-2">
               <div className="benefit-icon bi-m">💰</div>
@@ -521,9 +521,9 @@ export default function EducationPage() {
             </div>
             <div className="benefit-card bc-v reveal reveal-delay-1">
               <div className="benefit-icon bi-v">⚙️</div>
-              <div className="benefit-title">Cero llamadas de verificación</div>
+              <div className="benefit-title">Menos llamadas de verificación</div>
               <div className="benefit-desc">
-                Sin llamadas de verificación al registro. Sin correos de empleadores pidiendo confirmación. Sin responsabilidad sobre brechas de datos. Su secretaría deja de ser parte del flujo de validación.
+                Un empleador comprueba el título sin llamar al registro ni escribir para pedir confirmación. Su secretaría deja de ser parte de ese flujo.
               </div>
               <div className="benefit-hl bh-v">Secretaría liberada de verificaciones</div>
             </div>
@@ -537,11 +537,11 @@ export default function EducationPage() {
             </div>
             <div className="benefit-card bc-b reveal reveal-delay-3">
               <div className="benefit-icon bi-b">✅</div>
-              <div className="benefit-title">Cumplimiento normativo automático</div>
+              <div className="benefit-title">Preparado para la protección de datos</div>
               <div className="benefit-desc">
-                Portabilidad y consentimiento explícito incorporados. Compatible con Ley 21.096, Ley Fintech e ISO 27001. Cumple con los requisitos de protección de datos de egresados sin cambiar su sistema.
+                El egresado aprueba cada uso y comparte solo lo necesario. Le ayuda a prepararse para la Ley 21.719 de protección de datos, que rige desde octubre de 2027. Su institución sigue siendo responsable de los datos que trata.
               </div>
-              <div className="benefit-hl bh-b">Compliance sin tocar su SGA</div>
+              <div className="benefit-hl bh-b">Sin cambiar su sistema académico</div>
             </div>
           </div>
         </div>
@@ -553,7 +553,7 @@ export default function EducationPage() {
           <div className="doc-header reveal">
             <div className="s-tag">Credenciales verificables</div>
             <h2 className="s-title">
-              Todo lo que su institución emite puede volverse <em>imposible de falsificar.</em>
+              Todo lo que su institución emite puede volverse <em>verificable en segundos.</em>
             </h2>
             <p className="s-sub" style={{ margin: "0 auto", textAlign: "center" }}>
               Desde títulos profesionales hasta certificados de cursos cortos. Si existe un documento que un egresado necesita presentar ante terceros, Veris puede convertirlo en una credencial verificable.
@@ -609,7 +609,7 @@ export default function EducationPage() {
                 Las credenciales Veris son verificables por cualquier empleador, institución educativa o entidad gubernamental del mundo — sin apostillas, sin intermediarios, en cualquier país. El egresado lleva su título en el teléfono de por vida.
               </p>
               <div className="verify-badges">
-                {["W3C Verifiable Credentials", "OpenID Connect", "Ley 21.096", "ISO 27001", "Portable globalmente"].map(t => (
+                {["W3C Verifiable Credentials", "OpenID Connect", "Ley 21.719",  "Portable globalmente"].map(t => (
                   <span className="verify-badge" key={t}>{t}</span>
                 ))}
               </div>
@@ -631,7 +631,7 @@ export default function EducationPage() {
                 <em style={{ color: "var(--magenta-s)" }}>no pueda ser comprometida.</em>
               </h2>
               <p className="s-sub s-sub-white">
-                Los datos académicos de sus egresados son su responsabilidad. Veris fue diseñada para que su institución emita credenciales verificables sin asumir responsabilidad adicional sobre datos de terceros.
+                Los datos académicos de sus egresados son su responsabilidad. Veris fue diseñada para que su institución emita credenciales verificables sin que Veris guarde su contenido.
               </p>
               <div className="sec-pillars">
                 <div className="pillar">
@@ -648,8 +648,8 @@ export default function EducationPage() {
                 </div>
                 <div className="pillar">
                   <div className="pillar-ico">🗂️</div>
-                  <div className="pillar-name">Zero Data Liability</div>
-                  <div className="pillar-desc">Los datos académicos del egresado no se almacenan en Veris. Tu institución no acumula responsabilidad sobre datos de terceros.</div>
+                  <div className="pillar-name">Datos mínimos</div>
+                  <div className="pillar-desc">Veris no guarda el contenido de las credenciales: viven en el teléfono del egresado.</div>
                   <span className="pillar-badge pb-magenta">Compliance</span>
                 </div>
                 <div className="pillar">
@@ -662,14 +662,14 @@ export default function EducationPage() {
             </div>
             <div className="reveal" style={{ transitionDelay: ".2s" }}>
               <div className="compliance-box">
-                <div className="compliance-title">Estándares y normativas cubiertas</div>
+                <div className="compliance-title">Estándares y marco normativo</div>
                 <div className="ci-items">
                   {[
                     { text: "W3C Verifiable Credentials", tag: "Internacional" },
                     { text: "OpenID Connect", tag: "Identidad" },
-                    { text: "Ley 21.096 — Protección de Datos", tag: "Chile" },
+                    { text: "Ley 21.719 — Protección de Datos", tag: "Chile" },
                     { text: "Ley Fintech", tag: "Financiero" },
-                    { text: "ISO 27001 aligned", tag: "Seguridad" },
+                    
                     { text: "Portable globalmente (sin apostilla)", tag: "Global" },
                   ].map((item) => (
                     <div className="ci-item" key={item.text}>

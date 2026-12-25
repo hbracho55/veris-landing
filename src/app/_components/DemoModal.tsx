@@ -28,10 +28,10 @@ type Status = "idle" | "submitting" | "success" | "error";
 
 const MODAL_STYLES = `
 .demo-modal-backdrop{position:fixed;inset:0;z-index:1000;background:rgba(17,30,60,.72);backdrop-filter:blur(6px);display:flex;align-items:flex-start;justify-content:center;padding:2rem 1rem;overflow-y:auto;animation:demo-fade .2s ease-out}
-.demo-modal{background:#fff;border-radius:16px;max-width:520px;width:100%;margin:auto;padding:2rem 2rem 1.75rem;position:relative;box-shadow:0 24px 60px rgba(17,30,60,.35);font-family:'DM Sans',sans-serif;color:#1A2B4A;animation:demo-rise .25s ease-out}
+.demo-modal{background:#fff;border-radius:16px;max-width:520px;width:100%;margin:auto;padding:2rem 2rem 1.75rem;position:relative;box-shadow:0 24px 60px rgba(17,30,60,.35);font-family:var(--font-body),'DM Sans',sans-serif;color:#1A2B4A;animation:demo-rise .25s ease-out}
 .demo-modal-close{position:absolute;top:.85rem;right:1rem;background:transparent;border:none;font-size:1.6rem;line-height:1;color:#5A6A8A;cursor:pointer;padding:.25rem .5rem;border-radius:6px;transition:background .15s,color .15s}
 .demo-modal-close:hover{background:#F0F4FB;color:#1A2B4A}
-.demo-modal h2{font-family:var(--font-display),'DM Sans',sans-serif;font-weight:500;font-size:1.6rem;line-height:1.2;color:#1E3564;margin-bottom:.4rem;letter-spacing:-.01em}
+.demo-modal h2{font-family:var(--font-display),var(--font-body),'DM Sans',sans-serif;font-weight:500;font-size:1.6rem;line-height:1.2;color:#1E3564;margin-bottom:.4rem;letter-spacing:-.01em}
 .demo-modal .demo-modal-sub{font-size:.9rem;color:#5A6A8A;margin-bottom:1.5rem;line-height:1.55}
 .demo-field{display:flex;flex-direction:column;margin-bottom:1rem}
 .demo-field label{font-size:.78rem;font-weight:600;color:#1E3564;margin-bottom:.35rem;letter-spacing:.01em}

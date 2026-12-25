@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { DM_Sans, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import SiteNav from "./_components/SiteNav";
 import SiteFooter from "./_components/SiteFooter";
@@ -7,7 +7,8 @@ import DemoModalProvider from "./_components/DemoModal";
 import Breadcrumb from "./_components/Breadcrumb";
 import { Analytics } from "@vercel/analytics/next";
 
-// Títulos en Space Grotesk y etiquetas en JetBrains Mono en todo el sitio; el cuerpo sigue en DM Sans.
+// Títulos en Space Grotesk, etiquetas en JetBrains Mono y cuerpo en DM Sans, en todo el sitio.
+const body = DM_Sans({ subsets: ["latin"], variable: "--font-body" });
 const display = Space_Grotesk({ subsets: ["latin"], variable: "--font-display" });
 const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono" });
 
@@ -28,7 +29,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" className={`${display.variable} ${mono.variable}`}>
+    <html lang="es" className={`${body.variable} ${display.variable} ${mono.variable}`}>
       <body>
         <DemoModalProvider>
           <SiteNav />

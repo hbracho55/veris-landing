@@ -14,6 +14,7 @@ const ROUTE_LABELS: Record<string, string> = {
   insurance:  "Aseguradoras",
   employer:   "Empleadores",
   government: "Gobierno",
+  docs:       "Documentación",
   privacidad: "Política de privacidad",
   "eliminar-cuenta": "Eliminar mi cuenta",
 };

@@ -11,7 +11,7 @@
 .steps p{font-size:15px;line-height:1.7;color:var(--muted);padding-top:6px;max-width:560px}
 .phone{margin:0;background:#12243c;color:#fff;border-radius:24px;padding:26px;box-shadow:0 24px 50px #1427433d}
 .phoneTop{font-family:var(--font-mono),ui-monospace,monospace;font-size:12px;letter-spacing:.6px;color:#e58fbd;padding-bottom:16px;margin-bottom:18px;border-bottom:1px solid #ffffff1f}
-.who{font-family:var(--font-display),'DM Sans',sans-serif;font-size:22px;font-weight:500}
+.who{font-family:var(--font-display),var(--font-body),'DM Sans',sans-serif;font-size:22px;font-weight:500}
 .ask{font-size:14px;color:#b9c5d6}
 .phone dl{margin:18px 0;display:grid;gap:8px}
 .phone dl div{display:flex;justify-content:space-between;gap:16px;font-size:14px}

@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { docsStyles } from "./docsStyles";
+import Icon from "../_components/story/Icon";
+import ScrollReveal from "../_components/ScrollReveal";
+import type { Icono } from "../_components/story/tipos";
+import h from "../home.module.css";
+import s from "../_components/story/story.module.css";
 
 export const metadata: Metadata = {
   title: "Documentación — Veris",
@@ -8,68 +12,44 @@ export const metadata: Metadata = {
     "Guías de integración de Veris para instituciones que emiten credenciales verificables y para quienes las verifican o piden datos con permiso.",
 };
 
-const GUIAS = [
-  {
-    slug: "emisores",
-    kind: "Para emisores",
-    titulo: "Emitir credenciales verificables",
-    texto:
-      "Cómo una institución convierte lo que ya emite —una liquidación, un certificado, un título— en una credencial que la persona lleva en el teléfono. Incluye los dos modos de emisión, el ciclo de vida completo y la firma de webhooks.",
-  },
-  {
-    slug: "verificacion",
-    kind: "Para verificadores",
-    titulo: "Verificar una credencial",
-    texto:
-      "Los seis pasos de una verificación, los endpoints, los niveles de confianza y cómo expresar reglas de negocio sin escribir código. Incluye pruebas de rango: comprobar un umbral sin recibir el dato.",
-  },
-  {
-    slug: "datos-con-permiso",
-    kind: "Para quien pide o entrega datos",
-    titulo: "Pedir y entregar datos con permiso",
-    texto:
-      "Cómo una institución le pide un dato a otra con el permiso firmado de la persona, sin una credencial de por medio. Incluye el conector, la solicitud, la consulta y qué datos se pueden pedir.",
-  },
+const GUIAS: { slug: string; icono: Icono; titulo: string; texto: string }[] = [
+  { slug: "emisores", icono: "firma", titulo: "Emitir credenciales", texto: "Convierte una liquidación, un certificado o un título en una credencial firmada. Una a una o por nómina." },
+  { slug: "verificacion", icono: "check", titulo: "Verificar una credencial", texto: "Los seis pasos de una verificación, los endpoints y las reglas de negocio que puedes aplicar." },
+  { slug: "datos-con-permiso", icono: "permiso", titulo: "Pedir datos con permiso", texto: "Consulta un dato a otra institución con el permiso firmado de la persona, sin una credencial de por medio." },
 ];
+
+const PRONTO = ["Formato del código QR", "Login sin contraseña en detalle", "Políticas y control de acceso", "Estado y revocación"];
 
 export default function DocsIndex() {
   return (
-    <>
-      <style>{docsStyles}</style>
-      <div className="dk-wrap">
-        <div className="dk-top">
-          <Link href="/" className="dk-back">← Volver a Veris</Link>
+    <main className={`${h.home} ${s.story}`}>
+      <section className={`${h.hero} ${s.hero} ${s.heroShort}`}>
+        <div className={h.heroGrid} aria-hidden="true" />
+        <div className={h.heroInner}>
+          <div className={h.heroCopy}>
+            <div className={h.eyebrow}><span /> Documentación</div>
+            <h1>Integra Veris <br /><em>sin cambiar tu sistema.</em></h1>
+            <p>Se conecta por API a lo que ya usas, sin migrar datos.</p>
+          </div>
         </div>
-
-        <p className="dk-eyebrow">Documentación</p>
-        <h1 className="dk-h1">Integrar Veris</h1>
-        <p className="dk-lede">
-          Veris se integra por API sobre los sistemas que ya tienes: no reemplaza tu plataforma de
-          gestión ni migra datos. Estas guías cubren cómo emitir, cómo verificar y cómo pedir
-          datos a otra institución con el permiso de la persona.
-        </p>
-
-        <div className="dk-cards">
-          {GUIAS.map((g) => (
-            <Link href={`/docs/${g.slug}`} className="dk-card" key={g.slug}>
-              <div className="dk-card-kind">{g.kind}</div>
-              <h2>{g.titulo}</h2>
+      </section>
+      <section className={h.section}>
+        <div className={s.guides}>
+          {GUIAS.map((g, i) => (
+            <Link href={`/docs/${g.slug}`} className={s.tile} key={g.slug} data-reveal="" style={{ "--d": `${i * 0.09}s` } as React.CSSProperties}>
+              <Icon name={g.icono} />
+              <h3>{g.titulo}</h3>
               <p>{g.texto}</p>
-              <span className="dk-card-go">Leer la guía →</span>
+              <span>Leer la guía →</span>
             </Link>
           ))}
         </div>
-
-        <div className="dk-soon">
-          <h3>En preparación</h3>
-          <ul>
-            <li>Formato del código QR de presentación</li>
-            <li>Guía detallada del login sin contraseña (hoy, resumida en «Verificar una credencial»)</li>
-            <li>Políticas de verificación y control de acceso por atributos</li>
-            <li>Estado, sincronización y revocación de credenciales</li>
-          </ul>
+        <div className={s.soon} data-reveal="">
+          <strong>En preparación</strong>
+          {PRONTO.map((p) => <span key={p}>{p}</span>)}
         </div>
-      </div>
-    </>
+      </section>
+      <ScrollReveal />
+    </main>
   );
 }

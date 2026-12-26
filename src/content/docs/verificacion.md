@@ -30,7 +30,7 @@ El paso 5 es el que distingue esta verificación de la de un documento firmado c
 ## Flujo
 
 ```
-Verificador                          Titular (wallet)
+Verificador                          Titular (app de Veris)
      │                                      │
      │  1. POST /auth-session/init          │
      │     ← sesión + QR de un solo uso     │
@@ -41,10 +41,10 @@ Verificador                          Titular (wallet)
      │                ◄──── presentación ── │  (va directo al verificador Veris)
      │                                      │
      │  3. GET /auth-session/{id}/status    │
-     │     ← resultado en < 2 s             │
+     │     ← resultado de la verificación   │
 ```
 
-La app de Veris (la *wallet* del titular) no muestra un QR con la credencial: cualquiera podría fotografiarlo y presentarlo por su titular. Además, al presentarla firma con la clave del titular una prueba atada a esa sesión, así que una copia de la credencial no basta para usarla.
+La app de Veris no muestra un QR con la credencial: cualquiera podría fotografiarlo y presentarlo por su titular. Además, al presentarla firma con la clave del titular una prueba atada a esa sesión, así que una copia de la credencial no basta para usarla.
 
 ---
 
@@ -71,7 +71,7 @@ Con `"*"` se acepta cualquier tipo de credencial y el titular elige cuál presen
   "sessionId": "550e8400-…",
   "pollToken": "f81d4fae-…",
   "expiresIn": 300,
-  "qrPayload": { "verifierUrl": "https://verifier.veris.cl", "nonce": "a7f3…" }
+  "qrPayload": { "verifierUrl": "https://verifier.verisprotocol.cl", "nonce": "a7f3…" }
 }
 ```
 
@@ -121,7 +121,7 @@ Para el caso de control de acceso físico existen restricciones adicionales por 
 
 ## Login sin contraseña
 
-El verificador funciona además como proveedor OpenID Connect, con `Authorization Code Flow` estándar. Si tu aplicación ya soporta OIDC, puede aceptar inicio de sesión con la wallet sin ningún desarrollo específico de Veris:
+El verificador funciona además como proveedor OpenID Connect, con `Authorization Code Flow` estándar. Si tu aplicación ya soporta OIDC, puede aceptar inicio de sesión con la app de Veris sin ningún desarrollo específico de Veris:
 
 ```
 GET /.well-known/openid-configuration

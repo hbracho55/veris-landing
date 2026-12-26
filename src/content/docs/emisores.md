@@ -4,7 +4,7 @@ Esta guía describe cómo una institución —un empleador, un banco, una univer
 
 **Lo que no cambia en tu sistema:** nada. La integración ocurre a través de un adaptador que consulta tu API existente; no se reemplaza tu sistema de gestión ni se migran datos.
 
-**Dos modos de emisión.** En el flujo *pull*, la persona pide la credencial desde la app de Veris —la *wallet*, en esta guía— cuando la necesita. En el flujo *push*, tu sistema la emite proactivamente —al cerrar una nómina, por ejemplo— y queda esperando en el teléfono de cada trabajador.
+**Dos modos de emisión.** En el flujo *pull*, la persona pide la credencial desde la app de Veris cuando la necesita. En el flujo *push*, tu sistema la emite proactivamente —al cerrar una nómina, por ejemplo— y queda esperando en el teléfono de cada trabajador.
 
 **Base URL:** `https://<tu-adapter>/api` · **API v1 · preproducción**
 
@@ -15,7 +15,7 @@ Esta guía describe cómo una institución —un empleador, un banco, una univer
 
 ## 1. Autenticación
 
-### Endpoints Pull (llamados por la wallet)
+### Endpoints Pull (llamados por la app de Veris)
 
 Requieren JWT en el header `Authorization: Bearer <token>`.
 
@@ -30,10 +30,10 @@ Ver sección [5. Seguridad de webhooks](#5-seguridad-de-webhooks-firma-hmac-sha2
 
 ## 2. Flujo Pull — emisión a demanda
 
-El usuario solicita la credencial activamente desde la wallet.
+El usuario solicita la credencial activamente desde la app de Veris.
 
 ```
-Wallet ──► POST /api/issue ──► Adapter ──► API interna del emisor ──► SD-JWT ──► Wallet
+App de Veris ──► POST /api/issue ──► Adapter ──► API interna del emisor ──► SD-JWT ──► App de Veris
 ```
 
 ### `POST /api/issue`
@@ -60,7 +60,7 @@ Wallet ──► POST /api/issue ──► Adapter ──► API interna del emi
 | Campo | Tipo | Requerido | Descripción |
 |---|---|---|---|
 | `userId` | string | ✅ | RUT u otro identificador único del usuario |
-| `userDid` | string | ✅ | Identificador descentralizado del usuario. Lo entrega la wallet; el emisor no lo construye. |
+| `userDid` | string | ✅ | Identificador descentralizado del usuario. Lo entrega la app de Veris; el emisor no lo construye. |
 | `institutionCode` | string | ✅ | Código de tu institución, asignado por Veris en la puesta en marcha |
 | `industryName` | string | ✅ | Industria — ej. `financial`, `educational`, `healthcare` |
 | `credentialTypeCode` | string | ✅ | Tipo de credencial — ej. `income-certificate`, `paystub-certificate` |
@@ -105,10 +105,10 @@ Devuelve la credencial emitida.
 ## 3. Flujo Push — emisión proactiva
 
 > **El push requiere autorización previa del titular, por institución.** Hoy el emisor envía por
-> `userId` y el adapter resuelve si esa persona tiene la wallet instalada. Eso **no es suficiente como
+> `userId` y el adapter resuelve si esa persona tiene la app de Veris instalada. Eso **no es suficiente como
 > base de licitud**: implica tratar datos de personas que no solicitaron la credencial.
 >
-> La autorización por institución —el titular habilita a un emisor desde su wallet, firmado, y el
+> La autorización por institución —el titular habilita a un emisor desde su app de Veris, firmado, y el
 > emisor queda notificado y con el registro— **está especificada y pendiente de implementación**.
 > Hasta entonces, el push está disponible solo para instituciones que ya recabaron el consentimiento
 > de los titulares incluidos por sus propios medios.
@@ -121,11 +121,11 @@ La institución envía la credencial sin que el usuario la solicite.
 Típico en: nóminas mensuales, altas de empleados, resultados de exámenes.
 
 ```
-Sistema emisor ──► POST /api/webhooks/credential/:code ──► Adapter ──► Notificación push ──► Wallet
+Sistema emisor ──► POST /api/webhooks/credential/:code ──► Adapter ──► Notificación push ──► App de Veris
 ```
 
 > **Requisito previo:** el usuario debe haber registrado su token de notificaciones  
-> (esto lo hace la wallet automáticamente al iniciar — ver sección 3.3).
+> (esto lo hace la app de Veris automáticamente al iniciar — ver sección 3.3).
 
 ---
 
@@ -198,7 +198,7 @@ Para procesar cientos o miles de credenciales en un único request HTTP.
 
 > **Base de licitud — leer antes de integrar.** El flujo por lote presupone que **la institución ya recabó el consentimiento de los titulares incluidos**, o que cuenta con otra base de licitud para el tratamiento. Veris actúa como **encargado del tratamiento**: trata los datos por mandato de la institución, para el fin que ella define, y el alcance se fija en el contrato de encargo.
 >
-> Para pilotos recomendamos la secuencia inversa: **invitar primero y emitir después**, con el flujo *pull* — el titular pide su credencial desde la wallet y la institución aporta solo los datos de quien la pidió. El consentimiento queda firmado por la wallet del titular, y no se tratan datos de personas que no participaron.
+> Para pilotos recomendamos la secuencia inversa: **invitar primero y emitir después**, con el flujo *pull* — el titular pide su credencial desde la app de Veris y la institución aporta solo los datos de quien la pidió. El consentimiento queda firmado por la app de Veris del titular, y no se tratan datos de personas que no participaron.
 
 **Optimizaciones vs N llamadas individuales:**
 
@@ -284,15 +284,15 @@ Para procesar cientos o miles de credenciales en un único request HTTP.
 
 ### 3.3 Registro de dispositivo
 
-La wallet registra su token de notificaciones al iniciar. Esto lo hace automáticamente — **no requiere integración del emisor.**
+La app de Veris registra su token de notificaciones al iniciar. Esto lo hace automáticamente — **no requiere integración del emisor.**
 
-> **Alcance:** este registro es **global de la wallet**, no por institución. Significa «este
+> **Alcance:** este registro es **global de la app**, no por institución. Significa «este
 > dispositivo puede recibir notificaciones», no «este titular autorizó a esta institución a emitirle».
 > La autorización por institución es independiente y está descrita arriba.
 
 ### `POST /api/device/token`
 
-**Autenticación:** `Authorization: Bearer <JWT>` (wallet)
+**Autenticación:** `Authorization: Bearer <JWT>` (app de Veris)
 
 ```json
 {
@@ -311,7 +311,7 @@ La wallet registra su token de notificaciones al iniciar. Esto lo hace automáti
 
 ### 3.4 Descarga de credencial pendiente
 
-La wallet descarga la credencial al recibir la notificación push. Esto lo hace automáticamente — **no requiere integración del emisor.**
+La app de Veris descarga la credencial al recibir la notificación push. Esto lo hace automáticamente — **no requiere integración del emisor.**
 
 ### `GET /api/credentials/pending/:uuid`
 
@@ -533,9 +533,5 @@ Todos los errores siguen el formato estándar NestJS:
 | `POST` | `/api/webhooks/credentials/batch` | HMAC | Push batch — nómina o proceso masivo |
 | `POST` | `/api/webhooks/status/:code` | HMAC | Actualizar estado de una credencial existente |
 | `POST` | `/api/webhooks/verify/:code` | — | Verificar que el endpoint está activo (challenge) |
-| `POST` | `/api/device/token` | JWT | Registrar token de notificaciones (wallet) |
-| `GET` | `/api/credentials/pending/:uuid` | UUID | Descargar credencial pendiente (wallet) |
-
----
-
-*Documento interno — Veris, Julio 2026*
+| `POST` | `/api/device/token` | JWT | Registrar token de notificaciones (app de Veris) |
+| `GET` | `/api/credentials/pending/:uuid` | UUID | Descargar credencial pendiente (app de Veris) |

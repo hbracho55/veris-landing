@@ -17,7 +17,7 @@ La propiedad que importa: **nada sale sin la firma de la persona, y Veris no pue
 | **De cuándo es el dato** | Del día en que se emitió | Del momento de la consulta |
 | **Cuántas veces se usa** | En cada presentación | Las que hagan falta mientras el permiso esté vigente |
 
-En los dos casos la persona necesita la app de Veris (la *wallet*): ahí recibe la solicitud, la aprueba y la puede retirar.
+En los dos casos la persona necesita la app de Veris: ahí recibe la solicitud, la aprueba y la puede retirar.
 
 ---
 

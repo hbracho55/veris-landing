@@ -233,7 +233,7 @@ export default function LiveVerify() {
         <div className="lv-card">
           <div className="lv-card-top">
             <div className="lv-card-kind">Certificado laboral</div>
-            <div className="lv-card-issuer">emisor-demo.veris.cl</div>
+            <div className="lv-card-issuer">demo.verisprotocol.cl</div>
           </div>
 
           <div className="lv-fields">

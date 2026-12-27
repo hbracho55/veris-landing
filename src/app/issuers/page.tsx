@@ -5,7 +5,7 @@ import { issuers } from "@/content/historias";
 
 export const metadata: Metadata = {
   title: "Emisores — Veris",
-  description: "Convierte tus certificados en credenciales firmadas que cualquiera comprueba. Emites gratis y recibes el 25% de cada verificación.",
+  description: "Emite credenciales firmadas o responde datos con el permiso de la persona. Emites gratis y recibes el 25% de cada verificación.",
 };
 
 const EMITIR = `POST /api/webhooks/credential/tu-institucion

@@ -28,6 +28,22 @@ export interface Caso {
   foto?: string;
 }
 
+export interface Paso {
+  icono: Icono;
+  titulo: string;
+  texto: string;
+}
+
+/** Una de las dos formas de obtener o entregar un dato. */
+export interface Camino {
+  nombre: string;
+  titulo: string;
+  texto: string;
+  pasos: Paso[];
+  conviene: string;
+  href: string;
+}
+
 export interface Historia {
   eyebrow: string;
   titulo: Titulo;
@@ -35,7 +51,7 @@ export interface Historia {
   /** Texto del botón principal; por omisión, «Agendar una demo». */
   accion?: string;
   publico: string[];
-  /** Foto del hero. Sin ella se muestra la escena animada. */
+  /** Foto del hero. Con escena, las tarjetas animadas van encima de la foto. */
   foto?: { src: string; alt: string };
   escena?: Escena;
   problema: {
@@ -45,7 +61,9 @@ export interface Historia {
   };
   flujo: {
     titulo: Titulo;
-    pasos: { icono: Icono; titulo: string; texto: string }[];
+    /** Un solo recorrido, o dos con el mismo peso, lado a lado. */
+    pasos?: Paso[];
+    caminos?: { items: [Camino, Camino]; nota: string };
   };
   casos?: { titulo: Titulo; texto: string; items: Caso[] };
   beneficios: {

@@ -4,10 +4,14 @@ import Link from "next/link";
 import DataPermission from "./_components/DataPermission";
 import DemoTrigger from "./_components/DemoTrigger";
 import LiveVerify from "./_components/LiveVerify";
+import Caminos from "./_components/story/Caminos";
+import SceneRotator from "./_components/story/SceneRotator";
 import ScrollReveal from "./_components/ScrollReveal";
-import ValueCalculator from "./_components/ValueCalculator";
+import ValueSection from "./_components/ValueSection";
 import VideoFacade from "./_components/VideoFacade";
+import { caminos } from "@/content/portada";
 import s from "./home.module.css";
+import st from "./_components/story/story.module.css";
 
 export const metadata: Metadata = {
   title: "Veris · Verificación de documentos con credenciales verificables",
@@ -32,28 +36,20 @@ export default function Home() {
     <main className={s.home}>
       <section className={s.hero} id="inicio">
         <div className={s.heroGrid} aria-hidden="true" />
-        <div className={s.heroInner}>
+        <div className={`${s.heroInner} ${s.heroScene}`}>
           <div className={s.heroCopy}>
             <div className={s.eyebrow}><span /> Verificación de documentos</div>
             <h1>Deja de revisar documentos manualmente.<br /><em>Verifícalos en segundos.</em></h1>
-            <p>Un PDF se puede modificar sin que se note, y revisarlo a mano no basta para detectarlo. Con Veris, quien emite el documento lo firma como credencial digital, y tú lo verificas desde el origen en segundos, sin acumular copias.</p>
+            <p>Un PDF se puede modificar sin que se note. Con Veris recibes el dato firmado por su origen: la persona te lo presenta en una credencial, o se lo pides con su permiso a la institución que lo tiene.</p>
             <div className={s.actions}>
               <DemoTrigger className={s.primary}>Conoce Veris <span aria-hidden="true">↗</span></DemoTrigger>
               <a className={s.secondary} href="#verificar">Pruébalo en vivo <span aria-hidden="true">→</span></a>
             </div>
             <div className={s.heroNotes}><span>✓ Sin revisión manual</span><span>✓ Verificable desde el origen</span><span>✓ Sin compartir datos de más</span></div>
             <Link className={s.heroIssuer} href="/issuers">¿Emites certificados o constancias? Fírmalos como credenciales verificables <span aria-hidden="true">→</span></Link>
-            <a className={`${s.heroIssuer} ${s.heroPermission}`} href="#datos-con-permiso">Nuevo: pide un dato a otra institución, con permiso de la persona <span aria-hidden="true">→</span></a>
+            <a className={`${s.heroIssuer} ${s.heroPermission}`} href="#datos-con-permiso">¿Necesitas un dato que tiene otra institución? Pídelo con permiso de la persona <span aria-hidden="true">→</span></a>
           </div>
-        </div>
-        <div className={s.heroMedia}>
-          <Image
-            src="/images/inicio-hero.webp"
-            alt="Mano sosteniendo un teléfono con credenciales verificadas de identidad, educación, salud, trabajo y finanzas, sobre Santiago y la cordillera de noche"
-            fill
-            preload
-            sizes="100vw"
-          />
+          <SceneRotator />
         </div>
         <div className={s.heroBottom}><span>Verificación en segundos, sin revisión manual ni PDFs que se puedan alterar.</span><a href="#como-funciona">Descubre una nueva forma de confiar <span aria-hidden="true">↓</span></a></div>
       </section>
@@ -71,55 +67,23 @@ export default function Home() {
         </div>
       </section>
 
-      <div className={s.liveWrap}><LiveVerify /></div>
-
-      <section className={`${s.section} ${s.value}`} id="valor">
-        <div className={s.sectionIntro} data-reveal="">
-          <div><span className={s.tag}>EL VALOR EN TU OPERACIÓN</span><h2>Así revisas hoy.<br /><em>Así verificas con Veris.</em></h2></div>
-          <p>Compara tu proceso actual con la verificación desde el origen, y calcula con tus propios datos cuánto tiempo y dinero se va hoy en revisar documentos a mano.</p>
+      <section className={`${st.story} ${st.flowWrap}`} id="como-funciona">
+        <div className={s.section}>
+          <div className={st.intro} data-reveal=""><span className={`${s.tag} ${st.light}`}>CÓMO FUNCIONA</span><h2>Dos formas de recibir un dato confiable. <br /><em>La persona aprueba en ambas.</em></h2></div>
+          <Caminos {...caminos} />
         </div>
-        <div className={s.compare}>
-          <div className={`${s.compareCol} ${s.compareBefore}`} data-reveal="" style={d(0)}>
-            <span className={s.compareLabel}>Así es hoy</span>
-            <ol>
-              <li><b>Recibes un PDF</b> por correo o en un portal.</li>
-              <li><b>Lo revisas a mano:</b> formato, sellos, datos.</li>
-              <li><b>Confirmas con el emisor:</b> llamas, escribes o entras a su portal.</li>
-              <li><b>Esperas la respuesta,</b> a veces por días.</li>
-              <li><b>Decides con dudas,</b> porque un PDF se puede alterar sin que se note.</li>
-            </ol>
-            <div className={s.compareFoot}><span>Tiempo por documento</span><strong>Minutos u horas</strong></div>
-          </div>
-          <div className={s.compareArrow} aria-hidden="true">→</div>
-          <div className={`${s.compareCol} ${s.compareAfter}`} data-reveal="" style={d(1)}>
-            <span className={s.compareLabel}>Así es con Veris</span>
-            <ol>
-              <li><b>La persona presenta su credencial</b> desde su teléfono, escaneando un QR.</li>
-              <li><b>Veris comprueba la firma del emisor</b> y que ningún dato cambió.</li>
-              <li><b>Recibes solo lo que necesitas,</b> verificado desde el origen.</li>
-              <li><b>Decides con certeza,</b> sin llamadas ni portales.</li>
-            </ol>
-            <div className={s.compareFoot}><span>Tiempo por documento</span><strong>Segundos</strong></div>
-          </div>
-        </div>
-        <ValueCalculator />
       </section>
 
-      <section className={s.section} id="como-funciona">
-        <div className={s.sectionIntro} data-reveal=""><div><span className={s.tag}>DEL DOCUMENTO A LA CERTEZA</span><h2>Del PDF que hay que revisar<br /><em>a la verificación en segundos.</em></h2></div><p>Un PDF puede parecer auténtico. Una credencial permite comprobarlo: el emisor firma el documento, la persona lo guarda en su teléfono y tú lo verificas en segundos. Sin llamadas, sin portales, sin revisión manual.</p></div>
-        <figure className={s.flow} data-reveal="">
-          <Image
-            src="/images/flujo-credenciales-v2.webp"
-            alt="Flujo en tres pasos. Emite con respaldo: tu organización convierte información en credenciales firmadas digitalmente. Comparte con control: las personas llevan sus credenciales y deciden qué información presentar. Verifica con certeza: comprueba el origen y la integridad de los datos, sin perseguir documentos."
-            width={1920}
-            height={1080}
-            sizes="(max-width: 1280px) 100vw, 1180px"
-          />
-        </figure>
+      <div className={s.liveWrap}><LiveVerify /></div>
+
+      <DataPermission />
+
+      <ValueSection />
+
+      <section className={`${s.section} ${s.videoSection}`} id="video">
         <div className={s.videoRow} data-reveal=""><div><span className={s.tag}>VERIS EN ACCIÓN</span><h3>La confianza, de principio a fin.</h3><p>Descubre cómo se conectan emisores, personas y verificadores.</p></div><div className={s.video}><VideoFacade videoId="1b3VEPeidkk" titulo="Veris — cómo funciona" /></div></div>
       </section>
 
-      <DataPermission />
 
       <section className={`${s.section} ${s.ecosystem}`} id="ecosistema"><div data-reveal=""><span className={s.tag}>UN ECOSISTEMA. CONFIANZA COMPARTIDA.</span><h2>Cada parte conecta.<br /><em>Todos avanzan.</em></h2></div><div className={s.roles}>{[
         ["▥", "Para organizaciones", "Emite", "Dale a cada credencial el respaldo de tu institución.", "/issuers", "Conocer emisión", "/images/ecosistema-emite-v2.webp"],

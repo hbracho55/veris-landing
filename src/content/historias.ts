@@ -21,8 +21,15 @@ export const financial: Historia = {
   texto: "Recibe identidad, renta y empleo firmados por quien los emitió. Sin PDF que revisar ni llamadas que hacer.",
   publico: ["Bancos", "Fintech y neobancos", "Cooperativas de ahorro", "Cajas de compensación", "Plataformas de crédito"],
   foto: {
-    src: "/images/financial-hero.webp",
-    alt: "Cliente frente a un banco mostrando en su teléfono sus credenciales de identidad, ingresos y situación financiera, y el resultado de la verificación",
+    src: "/images/financial-hero-foto-v3.webp",
+    alt: "Clienta sonriendo mientras mira su teléfono en una sucursal bancaria",
+  },
+  escena: {
+    emisor: "Su empleador",
+    documento: "Certificado de renta",
+    campos: [["Renta líquida", "$ 1.450.000", true], ["Contrato", "Indefinido", true], ["Cargo", "", false], ["Descuentos", "", false]],
+    receptor: "Tu banco",
+    motivo: "recibe solo lo que tu cliente eligió",
   },
   problema: {
     titulo: ["Evalúas con documentos", "que cualquiera puede editar."],
@@ -69,12 +76,13 @@ export const employer: Historia = {
   titulo: ["Certifica una vez.", "Que tu equipo lo use siempre."],
   texto: "Tus colaboradores llevan su certificado laboral en el teléfono, y cualquiera puede comprobarlo sin llamar a RR.HH.",
   publico: ["Empresas con equipo de RR.HH.", "Holdings", "Servicios y outsourcing", "Plataformas de personas", "Mutualidades"],
+  foto: { src: "/images/employer-hero-foto.webp", alt: "Colaborador sonriendo mientras mira su teléfono en la oficina" },
   escena: {
     emisor: "Tu empresa",
     documento: "Certificado laboral",
     campos: [["Contrato", "Indefinido", true], ["Antigüedad", "3 años", true], ["Renta", "", false], ["Cargo", "", false]],
     receptor: "Un banco",
-    motivo: "recibe solo lo que tu colaborador eligió",
+    motivo: "ve solo lo que tu colaborador eligió",
   },
   problema: {
     titulo: ["RR.HH. responde todos los días", "lo que la empresa ya sabe."],
@@ -121,12 +129,13 @@ export const healthcare: Historia = {
   titulo: ["La ficha clínica se conecta.", "El paciente da el permiso."],
   texto: "Intercambia datos clínicos con el estándar HL7 FHIR R4 y emite documentos que cualquier prestador puede comprobar.",
   publico: ["Clínicas y hospitales", "Centros médicos", "Laboratorios", "ISAPRES", "FONASA"],
+  foto: { src: "/images/healthcare-hero-foto.webp", alt: "Paciente sonriendo mientras mira su teléfono en una clínica, con una doctora al fondo" },
   escena: {
     emisor: "Tu clínica",
     documento: "Permiso del paciente",
     campos: [["Alergias", "Autorizado", true], ["Vacunas", "Autorizado", true], ["Diagnósticos", "", false], ["Laboratorio", "", false]],
     receptor: "Otro prestador",
-    motivo: "consulta solo lo que el paciente autorizó",
+    motivo: "ve solo lo que el paciente autorizó",
   },
   problema: {
     titulo: ["Interoperar es una obligación.", "Hacerlo por tu cuenta es caro."],
@@ -178,12 +187,13 @@ export const education: Historia = {
   titulo: ["El título que emites hoy", "se comprueba en segundos."],
   texto: "Tus egresados llevan su título en el teléfono, firmado por tu institución. Un empleador lo verifica sin llamar a tu secretaría.",
   publico: ["Universidades", "Institutos profesionales", "CFT", "Programas de postgrado", "Educación ejecutiva"],
+  foto: { src: "/images/education-hero-foto.webp", alt: "Egresado con toga y birrete sonriendo mientras mira su teléfono frente a la universidad" },
   escena: {
     emisor: "Tu universidad",
     documento: "Título profesional",
     campos: [["Título", "Ing. Civil", true], ["Año", "2026", true], ["Notas", "", false], ["RUT", "", false]],
     receptor: "Una empresa",
-    motivo: "confirma el título para una contratación",
+    motivo: "confirma el título para contratar",
   },
   problema: {
     titulo: ["Formar toma años.", "Acreditarlo no debería tomar semanas."],
@@ -282,6 +292,7 @@ export const realstate: Historia = {
   titulo: ["De la postulación", "a las llaves, sin carpetas."],
   texto: "Confirma renta, empleo e identidad de un postulante en segundos, sin pedirle liquidaciones ni llamar a su empleador.",
   publico: ["Corredoras de propiedades", "Inmobiliarias y constructoras", "Portales de arriendo", "Administradoras de activos"],
+  foto: { src: "/images/realstate-hero-foto.webp", alt: "Arrendatario sonriendo mientras muestra las llaves de su nuevo departamento" },
   escena: {
     emisor: "Su empleador",
     documento: "Certificado laboral",
@@ -336,8 +347,8 @@ export const realstate: Historia = {
 
 export const government: Historia = {
   eyebrow: "Sector público",
-  titulo: ["El Estado ya tiene el dato.", "Que no lo pida otra vez."],
-  texto: "Entrega acreditaciones digitales que la persona lleva en el teléfono y presenta en cualquier servicio que use Veris.",
+  titulo: ["El Estado ya tiene el dato.", "No es necesario pedirlo."],
+  texto: "Entrega acreditaciones digitales que la persona lleva en el teléfono y presenta en cualquier institución que use Veris.",
   publico: ["Ministerios y servicios", "Municipios", "Gobiernos regionales", "Salud pública", "Programas sociales"],
   escena: {
     emisor: "Tu institución",
@@ -392,7 +403,7 @@ export const government: Historia = {
 export const issuers: Historia = {
   eyebrow: "Emisores",
   titulo: ["Tu documento, firmado.", "Nadie lo altera sin que se note."],
-  texto: "Convierte tus certificados en credenciales que cualquiera puede comprobar, sin llamarte ni entrar a un portal.",
+  texto: "Convierte tus certificados en credenciales que cualquiera puede comprobar, o responde un dato puntual con el permiso de la persona.",
   publico: ["Empleadores", "Universidades", "Clínicas y laboratorios", "Servicios públicos", "Aseguradoras", "Cajas y mutuales"],
   escena: {
     emisor: "Tu institución",
@@ -410,13 +421,38 @@ export const issuers: Historia = {
     ],
   },
   flujo: {
-    titulo: ["Emites como siempre.", "Veris agrega la firma."],
-    pasos: [
-      { icono: "edificio", titulo: "Tu sistema envía", texto: "Los datos del documento, por API o webhook." },
-      { icono: "firma", titulo: "Se firma con tu clave", texto: "Cada campo queda protegido ante cambios." },
-      { icono: "telefono", titulo: "La persona la recibe", texto: "En la app de Veris, y decide a quién mostrarla." },
-      { icono: "check", titulo: "Un tercero la comprueba", texto: "Y tú recibes tu parte de esa verificación." },
-    ],
+    titulo: ["Dos formas de responder.", "La persona aprueba en ambas."],
+    caminos: {
+      items: [
+        {
+          nombre: "Con credencial",
+          titulo: "La persona lleva el documento.",
+          texto: "Lo firmas una vez y ella lo presenta donde lo necesite.",
+          pasos: [
+            { icono: "edificio", titulo: "Tu sistema envía los datos", texto: "Por API o webhook, como parte de tu proceso." },
+            { icono: "firma", titulo: "Se firman con tu clave", texto: "Cada campo queda protegido ante cambios." },
+            { icono: "telefono", titulo: "La persona lo guarda en la app", texto: "Y elige qué campos mostrar cada vez." },
+            { icono: "check", titulo: "Otra institución lo comprueba", texto: "Sin llamarte ni entrar a un portal." },
+          ],
+          conviene: "para lo que se presenta muchas veces: títulos, certificados, liquidaciones.",
+          href: "/docs/emisores",
+        },
+        {
+          nombre: "Con permiso",
+          titulo: "Tu sistema entrega el dato.",
+          texto: "No emites nada antes: respondes cuando otra institución lo pide.",
+          pasos: [
+            { icono: "enlace", titulo: "Otra institución pide un dato", texto: "Dice para qué lo quiere y por cuántos días." },
+            { icono: "persona", titulo: "La persona lo aprueba en la app", texto: "Campo por campo, con su firma." },
+            { icono: "permiso", titulo: "Tu conector comprueba el permiso", texto: "Corre en tu red y entrega solo lo aprobado." },
+            { icono: "check", titulo: "El dato llega firmado y cifrado", texto: "Veris lo transporta, pero no puede leerlo." },
+          ],
+          conviene: "para lo que cambia y hay que saber al día: contrato, sueldo, matrícula vigente.",
+          href: "/docs/datos-con-permiso",
+        },
+      ],
+      nota: "En los dos recibes el 25% de lo que paga quien consulta. Datos con permiso está disponible para pilotos, con datos laborales, académicos, de seguros e inmobiliarios. Los de salud usan su propio canal, con el estándar HL7 FHIR.",
+    },
   },
   casos: {
     titulo: ["¿Qué emites hoy?", "Puede ser una credencial."],
@@ -435,7 +471,7 @@ export const issuers: Historia = {
     items: [
       { icono: "dato", titulo: "Un panel para todo", texto: "Emisiones, verificaciones e ingresos en el Control Center." },
       { icono: "permiso", titulo: "Sigues al mando", texto: "Suspende o revoca una credencial cuando cambie la situación." },
-      { icono: "enlace", titulo: "Nuevo: responde sin emitir", texto: "Otra institución pide un dato y la persona lo aprueba.", href: "/docs/datos-con-permiso", cta: "Cómo funciona" },
+      { icono: "edificio", titulo: "Tu clave no sale de tu red", texto: "Al responder con permiso, tu conector firma y cifra antes de entregar." },
     ],
   },
   cierre: { titulo: ["Empieza con 500 credenciales,", "sin costo de implementación."], texto: "Un piloto de 30 días en el entorno de pruebas, con nuestro equipo a tu lado.", notas: ["Entorno de pruebas", "Documentación abierta", "Soporte técnico"] },
@@ -444,7 +480,7 @@ export const issuers: Historia = {
 export const verifiers: Historia = {
   eyebrow: "Verificadores",
   titulo: ["Decide en segundos.", "Con datos que puedes comprobar."],
-  texto: "Pide solo lo que necesitas y recíbelo firmado por quien lo emitió. Sin PDF, sin llamadas y sin copias que guardar.",
+  texto: "La persona te lo presenta desde su teléfono, o se lo pides a quien lo tiene, con su permiso. Siempre firmado, sin PDF ni llamadas.",
   publico: ["Bancos y fintech", "Corredoras de propiedades", "Áreas de selección", "Aseguradoras", "Prestadores de salud", "Servicios públicos"],
   escena: {
     emisor: "Empresa Ejemplo S.A.",
@@ -462,13 +498,38 @@ export const verifiers: Historia = {
     ],
   },
   flujo: {
-    titulo: ["Pides, la persona aprueba", "y tú decides."],
-    pasos: [
-      { icono: "qr", titulo: "Tu pantalla muestra un QR", texto: "Lo genera el Verifier. Es de un solo uso y vence en 5 minutos." },
-      { icono: "telefono", titulo: "La persona lo escanea", texto: "Con la app de Veris. Ve qué pides y elige los campos." },
-      { icono: "firma", titulo: "Veris comprueba", texto: "Firma, vigencia, revocación e identidad del emisor." },
-      { icono: "check", titulo: "Recibes el resultado", texto: "Los datos aprobados, listos para tus reglas." },
-    ],
+    titulo: ["Dos formas de obtener el dato.", "La persona aprueba en ambas."],
+    caminos: {
+      items: [
+        {
+          nombre: "Con credencial",
+          titulo: "La persona te lo presenta.",
+          texto: "Lo lleva en su teléfono, firmado por quien lo emitió.",
+          pasos: [
+            { icono: "qr", titulo: "Tu pantalla muestra un QR", texto: "Lo genera el Verifier. Es de un solo uso y vence en 5 minutos." },
+            { icono: "telefono", titulo: "La persona lo escanea", texto: "Con la app de Veris. Ve qué pides y elige los campos." },
+            { icono: "firma", titulo: "Veris comprueba", texto: "Firma, vigencia, revocación e identidad del emisor." },
+            { icono: "check", titulo: "Recibes el resultado", texto: "Los datos aprobados, listos para tus reglas." },
+          ],
+          conviene: "cuando la persona hace el trámite y ya tiene su credencial.",
+          href: "/docs/verificacion",
+        },
+        {
+          nombre: "Con permiso",
+          titulo: "Se lo pides a quien lo tiene.",
+          texto: "La persona no necesita haber recibido una credencial antes.",
+          pasos: [
+            { icono: "enlace", titulo: "Pides el permiso", texto: "Qué datos, para qué y por cuántos días." },
+            { icono: "persona", titulo: "La persona lo aprueba en la app", texto: "Elige los campos y firma. Tiene 72 horas para responder." },
+            { icono: "edificio", titulo: "La institución responde", texto: "Entrega solo lo aprobado, firmado y cifrado para ti." },
+            { icono: "dato", titulo: "Recibes el dato de hoy", texto: "Y puedes volver a consultar mientras el permiso esté vigente." },
+          ],
+          conviene: "cuando no hay una credencial emitida, o necesitas el dato al día.",
+          href: "/docs/datos-con-permiso",
+        },
+      ],
+      nota: "Datos con permiso está disponible para pilotos, con datos laborales, académicos, de seguros e inmobiliarios. Los de salud usan su propio canal, con el estándar HL7 FHIR.",
+    },
   },
   casos: {
     titulo: ["Lo que necesitas,", "y nada más."],
@@ -484,10 +545,8 @@ export const verifiers: Historia = {
     titulo: ["Menos revisión.", "Más certeza."],
     foto: { src: "/images/ecosistema-verifica.webp", alt: "Profesional comprobando en su computador una credencial enviada por una persona" },
     destacado: {
-      titulo: "¿La persona no tiene la credencial?",
-      texto: "Pide el dato directamente a la institución que lo tiene. La persona firma el permiso y llega cifrado para ti.",
-      href: "/docs/datos-con-permiso",
-      cta: "Ver datos con permiso",
+      titulo: "Lo que no pides, no lo tienes que cuidar.",
+      texto: "Recibes solo los campos aprobados, en vez de carpetas completas con información personal.",
     },
     items: [
       { icono: "check", titulo: "Lo alterado no pasa", texto: "Si alguien cambia un dato, la firma deja de coincidir." },

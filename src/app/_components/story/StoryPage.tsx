@@ -3,11 +3,12 @@ import Image from "next/image";
 import Link from "next/link";
 import DemoTrigger from "../DemoTrigger";
 import ScrollReveal from "../ScrollReveal";
+import Caminos from "./Caminos";
 import CaseExplorer from "./CaseExplorer";
 import Icon from "./Icon";
 import MiniArt from "./MiniArt";
 import Scene from "./Scene";
-import type { Historia, Titulo } from "./tipos";
+import type { Historia, Paso, Titulo } from "./tipos";
 import h from "../../home.module.css";
 import s from "./story.module.css";
 
@@ -59,7 +60,7 @@ export default function StoryPage({
     <main className={`${h.home} ${s.story}`}>
       <section className={`${h.hero} ${s.hero}`} id="inicio">
         <div className={h.heroGrid} aria-hidden="true" />
-        <div className={`${h.heroInner} ${escena ? s.heroSplit : ""}`}>
+        <div className={`${h.heroInner} ${escena ? s.heroSplit : ""} ${escena && foto ? s.heroPhotoSplit : ""}`}>
           <div className={h.heroCopy}>
             <div className={h.eyebrow}><span /> {data.eyebrow}</div>
             <Titular t={data.titulo} nivel={1} />
@@ -69,11 +70,8 @@ export default function StoryPage({
               <a className={h.secondary} href="#como-funciona">Ver cómo funciona <span aria-hidden="true">↓</span></a>
             </div>
           </div>
-          {escena && <Scene {...escena} />}
+          {escena && <Scene {...escena} foto={foto} />}
         </div>
-        {foto && (
-          <div className={`${h.heroMedia} ${s.heroPhoto}`}><Image src={foto.src} alt={foto.alt} fill preload sizes="100vw" /></div>
-        )}
       </section>
 
       <div className={s.ticker}>
@@ -100,15 +98,8 @@ export default function StoryPage({
       <section className={s.flowWrap} id="como-funciona">
         <div className={h.section}>
           <div className={s.intro} data-reveal=""><span className={`${h.tag} ${s.light}`}>CÓMO FUNCIONA</span><Titular t={flujo.titulo} /></div>
-          <ol className={s.flow} data-reveal="" style={{ "--n": flujo.pasos.length } as React.CSSProperties}>
-            {flujo.pasos.map((p, i) => (
-              <li key={p.titulo} style={{ "--i": i } as React.CSSProperties}>
-                <span className={s.node}><Icon name={p.icono} /></span>
-                <h3>{p.titulo}</h3>
-                <p>{p.texto}</p>
-              </li>
-            ))}
-          </ol>
+          {flujo.pasos && <Flujo pasos={flujo.pasos} />}
+          {flujo.caminos && <Caminos {...flujo.caminos} />}
         </div>
       </section>
 
@@ -187,5 +178,19 @@ function Destacado({ cifra, titulo, texto, href, cta }: Historia["beneficios"]["
       <p>{texto}</p>
       {href && <Link href={href}>{cta} →</Link>}
     </article>
+  );
+}
+
+function Flujo({ pasos }: { pasos: Paso[] }) {
+  return (
+    <ol className={s.flow} data-reveal="" style={{ "--n": pasos.length } as React.CSSProperties}>
+      {pasos.map((p, i) => (
+        <li key={p.titulo} style={{ "--i": i } as React.CSSProperties}>
+          <span className={s.node}><Icon name={p.icono} /></span>
+          <h3>{p.titulo}</h3>
+          <p>{p.texto}</p>
+        </li>
+      ))}
+    </ol>
   );
 }

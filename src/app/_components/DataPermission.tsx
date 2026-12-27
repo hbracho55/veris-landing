@@ -8,11 +8,12 @@ const CAMPOS = [
   { nombre: "Cargo", marcado: false },
 ];
 
-const PASOS = [
-  ["Una institución pide el dato", "Una inmobiliaria necesita confirmar una renta. En vez de pedir liquidaciones en PDF, pide permiso."],
-  ["La persona decide campo por campo", "Ve en la app de Veris quién pide, a quién, para qué y por cuántos días. Su aprobación queda firmada con su clave."],
-  ["Quien tiene el dato lo entrega", "El empleador comprueba esa firma y responde solo lo aprobado. El dato viaja cifrado: Veris lo transporta, pero no puede leerlo."],
-  ["El permiso se puede retirar", "La persona ve cada consulta en la app. Si retira el permiso, la consulta siguiente ya no recibe nada."],
+/** Lo que controla la persona. Los pasos del recorrido están en «Cómo funciona». */
+const CONTROL = [
+  ["Sabe quién pide y para qué", "La solicitud dice qué institución pide el dato, cuál lo tiene, para qué se usará y por cuántos días."],
+  ["Decide campo por campo", "Aprueba solo lo que quiere compartir. Su aprobación queda firmada con su clave."],
+  ["Ve cada consulta", "En la app queda la fecha de cada consulta y qué campos se entregaron."],
+  ["Retira el permiso cuando quiera", "Desde ese momento, la consulta siguiente ya no recibe nada."],
 ];
 
 const TAMBIEN = [
@@ -22,22 +23,22 @@ const TAMBIEN = [
 ];
 
 /**
- * El segundo camino: una institución le pide datos a otra con el permiso de la
- * persona, sin que ella presente una credencial.
+ * El camino con permiso, visto desde la app: qué decide la persona cuando una
+ * institución le pide sus datos a otra.
  */
 export default function DataPermission() {
   return (
     <section className={s.wrap} id="datos-con-permiso">
       <div className={s.inner}>
         <div className={s.head} data-reveal="">
-          <span className={s.tag}>NUEVO · DATOS CON PERMISO</span>
-          <h2>¿No hay una credencial emitida?<br /><em>Pide el dato directo a quien lo tiene.</em></h2>
-          <p>Una credencial exige que alguien la haya emitido antes. Ahora hay un segundo camino: una institución le pide el dato a otra, y nada sale sin la firma de la persona.</p>
+          <span className={s.tag}>CON PERMISO · ASÍ LO APRUEBA LA PERSONA</span>
+          <h2>Pides el dato a quien lo tiene.<br /><em>La persona tiene la última palabra.</em></h2>
+          <p>Una inmobiliaria necesita confirmar una renta. En vez de pedir liquidaciones en PDF, se la pide al empleador, y la persona decide desde su teléfono.</p>
         </div>
 
         <div className={s.grid}>
           <ol className={s.steps} data-reveal="">
-            {PASOS.map(([titulo, texto]) => (
+            {CONTROL.map(([titulo, texto]) => (
               <li key={titulo}><h3>{titulo}</h3><p>{texto}</p></li>
             ))}
           </ol>

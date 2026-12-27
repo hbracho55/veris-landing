@@ -218,7 +218,7 @@ export default function LiveVerify() {
       <style>{styles}</style>
 
       <div className="lv-head">
-        <div className="lv-tag">Pruébalo ahora</div>
+        <div className="lv-tag">Con credencial · Pruébalo ahora</div>
         <h2>
           Verifica una credencial <em>en este momento</em>
         </h2>

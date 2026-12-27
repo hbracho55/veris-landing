@@ -1,0 +1,34 @@
+/* La escena de la home que cambia sola. La escena en sí es la de story.module.css. */
+.rotador{display:flex;flex-direction:column;width:100%;max-width:570px;place-self:start end;min-width:0}
+.escena{order:1}
+.controles{order:2;display:flex;align-items:center;gap:14px;margin-top:22px;width:100%}
+.fotos img{opacity:0;transition:opacity .9s ease}
+.fotos img[data-actual=true]{opacity:1}
+
+.pestanas{display:flex;gap:16px;flex:1;min-width:0}
+.pestanas button,.pausa{font:500 13px var(--font-body),'DM Sans',sans-serif;background:none;border:0;color:#a4b3c9;cursor:pointer;padding:0}
+.pestanas button{position:relative;height:44px;white-space:nowrap;transition:color .2s}
+.pestanas button::after{content:'';position:absolute;left:0;right:0;bottom:4px;height:2px;border-radius:2px;background:#ffffff26}
+.pestanas button:hover,.pestanas button[aria-pressed=true]{color:#fff}
+.barra{position:absolute;z-index:1;left:0;right:0;bottom:4px;height:2px;border-radius:2px;background:#e58fbd;transform-origin:left;animation:llenar 8s linear}
+.rotador[data-pausa=true] .barra,.rotador:has(.pestanas :focus-visible) .barra{animation-play-state:paused}
+@media(hover:hover){.rotador:has(.escena:hover) .barra{animation-play-state:paused}}
+@keyframes llenar{from{transform:scaleX(0)}}
+
+.ver{font-size:13px;color:#e58fbd;white-space:nowrap;line-height:44px}
+.ver:hover{color:#fff}
+.pausa{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid #ffffff33;display:grid;place-items:center;transition:border-color .2s,color .2s}
+.pausa:hover{color:#fff;border-color:#e58fbd}
+.pausa svg{width:12px;height:12px;fill:currentColor}
+
+@media(max-width:1050px){.rotador{justify-self:center}}
+/* En el teléfono la escena es alta: las pestañas van arriba para que se vean. */
+@media(max-width:760px){
+  .rotador{max-width:420px}
+  .controles{order:0;flex-wrap:wrap;gap:4px 14px;margin:0 0 18px}
+  .pestanas{flex:1 0 100%;justify-content:space-between;gap:10px}
+  .ver{flex:1}
+}
+@media(max-width:350px){.rotador .escena{font-size:12.5px}.pestanas{gap:6px}.pestanas button{font-size:12px}}
+/* Sin movimiento no hay nada que pausar. */
+@media(prefers-reduced-motion:reduce){.pausa{display:none}}

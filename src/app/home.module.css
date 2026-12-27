@@ -11,7 +11,6 @@
 @media(max-width:1050px){.industries{grid-template-columns:1fr 1fr}.industry:last-child:nth-child(3n+1){grid-column:auto}.industry:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 14px)}}
 @media(max-width:760px){.industries{grid-template-columns:1fr;gap:22px}.industry:last-child:nth-child(odd){width:100%}}
 
-.problem{padding-bottom:20px}
 .pains{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .pain{background:#fff;border:1px solid #cdd5dd;border-radius:14px;overflow:hidden;box-shadow:0 1px 3px #14274314,0 8px 22px #14274312}
 .pain img{display:block;width:100%;height:auto}
@@ -25,6 +24,11 @@
 /* Acceso para emisores en el hero */
 .heroIssuer{display:inline-flex;gap:10px;align-items:baseline;margin-top:22px;padding-top:16px;border-top:1px solid #ffffff18;font-size:13px;color:#c9d4e3;transition:color .2s}.heroIssuer:hover{color:#e58fbd}.heroIssuer>span{color:#e58fbd}
 .heroIssuer.heroPermission{margin-top:10px;padding-top:0;border-top:0}
+/* El video va pegado a la sección anterior, del mismo color */
+.section.videoSection{padding-top:0}.videoSection .videoRow{margin-top:0}
+/* El hero de la home, con la escena que va cambiando a la derecha */
+.heroScene{grid-template-columns:minmax(380px,1fr) minmax(0,570px);gap:40px}
+@media(max-width:1050px){.heroScene{grid-template-columns:minmax(0,1fr);gap:50px;padding-bottom:60px}}
 /* Animaciones: entrada del hero al cargar y aparición de secciones al hacer scroll (ScrollReveal marca data-reveal) */
 @keyframes vrUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}@keyframes vrFade{from{opacity:0}to{opacity:1}}@keyframes vrZoom{from{transform:scale(1.06)}to{transform:none}}@keyframes vrPulse{0%,100%{box-shadow:0 0 15px #e675ad90,0 0 0 0 #e675ad80}50%{box-shadow:0 0 15px #e675ad90,0 0 0 8px #e675ad00}}
 .heroCopy>*{animation:vrUp .9s cubic-bezier(.2,.7,.2,1) backwards}.heroCopy>:nth-child(2){animation-delay:.08s}.heroCopy>:nth-child(3){animation-delay:.18s}.heroCopy>:nth-child(4){animation-delay:.28s}.heroCopy>:nth-child(5){animation-delay:.36s}.heroCopy>:nth-child(6){animation-delay:.44s}

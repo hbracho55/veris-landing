@@ -18,6 +18,8 @@ export default function SceneRotator() {
   const [actual, setActual] = useState(0);
   const [pausa, setPausa] = useState(false);
   const [visible, setVisible] = useState(true);
+  // Las fotos se piden de a poco: la que se ve, la que sigue y las ya vistas.
+  const [listas, setListas] = useState([0, 1]);
   const raiz = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -26,15 +28,20 @@ export default function SceneRotator() {
     return () => o.disconnect();
   }, []);
 
+  const ir = (i: number) => {
+    setActual(i);
+    setListas((l) => [...new Set([...l, i, (i + 1) % portada.length])]);
+  };
+
   const escena = portada[actual];
   return (
     <div className={`${s.story} ${r.rotador}`} ref={raiz} data-pausa={pausa || !visible}>
       <div className={r.controles} role="group" aria-label="Ejemplos por industria">
-        <div className={r.pestanas}>
+        <div className={r.pestanas} onPointerEnter={() => setListas(portada.map((_, i) => i))}>
           {portada.map((e, i) => (
-            <button key={e.href} type="button" aria-pressed={i === actual} onClick={() => { setActual(i); setPausa(true); }}>
+            <button key={e.href} type="button" aria-pressed={i === actual} onClick={() => { ir(i); setPausa(true); }}>
               {e.nombre}
-              {i === actual && <i className={r.barra} onAnimationEnd={() => setActual((i + 1) % portada.length)} />}
+              {i === actual && <i className={r.barra} onAnimationEnd={() => ir((i + 1) % portada.length)} />}
             </button>
           ))}
         </div>
@@ -45,7 +52,7 @@ export default function SceneRotator() {
       </div>
       <div className={`${s.scene} ${s.onPhoto} ${r.escena}`} role="img" aria-label={describir(escena)}>
         <div className={`${s.scenePhoto} ${r.fotos}`} aria-hidden="true">
-          {portada.map((e, i) => (
+          {portada.map((e, i) => listas.includes(i) && (
             <Image key={e.foto} src={e.foto} alt="" fill preload={i === 0} sizes="(max-width: 760px) 100vw, 480px" data-actual={i === actual} />
           ))}
         </div>

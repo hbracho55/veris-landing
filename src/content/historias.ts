@@ -240,6 +240,7 @@ export const insurance: Historia = {
   titulo: ["Asegura a la persona real,", "no a la del formulario."],
   texto: "Recibe identidad, ingresos y empleo firmados por quien los emitió, antes de calcular la prima.",
   publico: ["Vida y salud", "Seguros generales", "Seguros colectivos", "Corredores", "Insurtech"],
+  foto: { src: "/images/insurance-hero-foto.webp", alt: "Mujer sonriendo mientras mira su teléfono en el sofá de su casa" },
   escena: {
     emisor: "Su empleador",
     documento: "Certificado laboral",
@@ -350,6 +351,7 @@ export const government: Historia = {
   titulo: ["El Estado ya tiene el dato.", "No es necesario pedirlo."],
   texto: "Entrega acreditaciones digitales que la persona lleva en el teléfono y presenta en cualquier institución que use Veris.",
   publico: ["Ministerios y servicios", "Municipios", "Gobiernos regionales", "Salud pública", "Programas sociales"],
+  foto: { src: "/images/government-hero-foto.webp", alt: "Vecino sonriendo mientras mira su teléfono en una municipalidad" },
   escena: {
     emisor: "Tu institución",
     documento: "Acreditación de beneficiario",
